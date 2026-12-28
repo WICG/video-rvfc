@@ -301,7 +301,7 @@ can be done by using {{requestVideoFrameCallback()|video.requestVideoFrameCallba
   &lt;body>
     &lt;video controls>&lt;/video>
     &lt;canvas width="640" height="360">&lt;/canvas>
-    &lt;span id="fps_text"/>
+    &lt;span id="fps_text">&lt;/span>
   &lt;/body>
 
   &lt;script>
@@ -310,18 +310,22 @@ can be done by using {{requestVideoFrameCallback()|video.requestVideoFrameCallba
       var canvas = document.querySelector('canvas');
       var ctx = canvas.getContext('2d');
 
-      var paint_count = 0;
-      var start_time = 0.0;
+      var interval_count = 0;
+      var start_time;
 
       var updateCanvas = function(now) {
-        if(start_time == 0.0)
+        if (start_time === undefined)
           start_time = now;
+        else
+          ++interval_count;
 
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
         var elapsed = (now - start_time) / 1000.0;
-        var fps = (++paint_count / elapsed).toFixed(3);
-        document.querySelector('#fps_text').innerText = 'video fps: ' + fps;
+        if (elapsed > 0) {
+          var fps = (interval_count / elapsed).toFixed(3);
+          document.querySelector('#fps_text').innerText = 'video fps: ' + fps;
+        }
 
         video.requestVideoFrameCallback(updateCanvas);
       }
