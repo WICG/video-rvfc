@@ -4,9 +4,9 @@
   <title>HTMLVideoElement.requestVideoFrameCallback()</title>
   <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
   <link href="https://www.w3.org/StyleSheets/TR/2021/cg-draft" rel="stylesheet">
-  <meta content="Bikeshed version c3a8ac783, updated Wed Jul 24 12:20:06 2024 -0700" name="generator">
+  <meta content="Bikeshed version 72f7cb655, updated Mon Dec 21 23:24:34 2026 +0000" name="generator">
   <link href="https://wicg.github.io/video-rvfc/" rel="canonical">
-  <meta content="581d7d45aa3f43e6e1fed4d3f22a753e6a43b103" name="revision">
+  <meta content="dcce17043e675d7002203f8de7e0f909680e939f" name="revision">
   <meta content="dark light" name="color-scheme">
   <link href="https://www.w3.org/StyleSheets/TR/2021/dark.css" media="(prefers-color-scheme: dark)" rel="stylesheet" type="text/css">
 <style>/* Boilerplate: style-autolinks */
@@ -302,7 +302,7 @@ pre .property::before, pre .property::after {
 </style>
 <style>/* Boilerplate: style-counters */
 body {
-    counter-reset: example figure issue;
+    counter-reset: example figure issue table;
 }
 .issue {
     counter-increment: issue;
@@ -319,7 +319,7 @@ body {
 }
 .invalid.example:not(.no-marker)::before,
 .illegal.example:not(.no-marker)::before {
-    content: "Invalid Example" counter(example);
+    content: "Invalid Example " counter(example);
 }
 
 figcaption {
@@ -327,6 +327,13 @@ figcaption {
 }
 figcaption:not(.no-marker)::before {
     content: "Figure " counter(figure) " ";
+}
+
+figure.table figcaption {
+    counter-increment: table;
+}
+figure.table figcaption:not(.no-marker)::before {
+    content: "Table " counter(table) " ";
 }
 </style>
 <style>/* Boilerplate: style-dfn-panel */
@@ -352,14 +359,17 @@ figcaption:not(.no-marker)::before {
     height: auto;
     max-height: 500px;
     overflow: auto;
+    margin: 0;
     padding: 0.5em 0.75em;
     font: small Helvetica Neue, sans-serif, Droid Sans Fallback;
     background: var(--dfnpanel-bg);
     color: var(--dfnpanel-text);
     border: outset 0.2em;
     white-space: normal; /* in case it's moved into a pre */
+    inset: auto;
+    position-area: bottom span-right;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
 }
-.dfn-panel:not(.on) { display: none; }
 .dfn-panel * { margin: 0; padding: 0; text-indent: 0; }
 .dfn-panel > b { display: block; }
 .dfn-panel a { color: var(--dfnpanel-text); }
@@ -379,6 +389,9 @@ figcaption:not(.no-marker)::before {
 .dfn-panel.activated {
     display: inline-block;
     position: fixed;
+    position-area: none;
+    top: auto;
+    right: auto;
     left: 8px;
     bottom: 2em;
     margin: 0 auto;
@@ -435,7 +448,8 @@ figcaption:not(.no-marker)::before {
     opacity: 1;
 }
 
-.dfn-paneled[role="button"] { cursor: help; }
+.dfn-paneled { cursor: help; }
+.dfn-paneled > .dfn-panelbutton { all: unset; }
 
 .highlighted {
     animation: target-fade 3s;
@@ -569,126 +583,81 @@ a.self-link::before            { content: "¶"; }
 .heading > a.self-link::before { content: "§"; }
 dfn > a.self-link::before      { content: "#"; }
 </style>
-<style>/* Boilerplate: style-syntax-highlighting */
-code.highlight { padding: .1em; border-radius: .3em; }
-pre.highlight, pre > code.highlight { display: block; padding: 1em; margin: .5em 0; overflow: auto; border-radius: 0; }
+<style>/* Boilerplate: style-syntax-theme-monokai */
+/* Reference: VS Code Monokai (MIT; Monokai by Wimer Hazenberg) — https://github.com/microsoft/vscode/blob/main/extensions/theme-monokai/themes/monokai-color-theme.json */
+:root {
+  --syntax-background: light-dark(#ffffff, #272822);
+  --syntax-foreground: light-dark(#272822, #f8f8f2);
+  --syntax-comment: light-dark(#75715e, #75715e);
+  --syntax-keyword: light-dark(#c6004f, #f92672);
+  --syntax-operator: light-dark(#c6004f, #f92672);
+  --syntax-string: light-dark(#8a7b00, #e6db74);
+  --syntax-constant: light-dark(#7040b0, #ae81ff);
+  --syntax-function: light-dark(#668900, #a6e22e);
+  --syntax-type: light-dark(#007f87, #66d9ef);
+  --syntax-variable: light-dark(#272822, #f8f8f2);
+  --syntax-property: light-dark(#668900, #a6e22e);
+  --syntax-tag: light-dark(#c6004f, #f92672);
+  --syntax-selector: light-dark(#668900, #a6e22e);
+  --syntax-inserted: light-dark(#8a7b00, #e6db74);
+  --syntax-deleted: light-dark(#c6004f, #f92672);
 
-.highlight:not(.idl) { background: rgba(0, 0, 0, .03); }
-c-[a] { color: #990055 } /* Keyword.Declaration */
-c-[b] { color: #990055 } /* Keyword.Type */
-c-[c] { color: #708090 } /* Comment */
-c-[d] { color: #708090 } /* Comment.Multiline */
-c-[e] { color: #0077aa } /* Name.Attribute */
-c-[f] { color: #669900 } /* Name.Tag */
-c-[g] { color: #222222 } /* Name.Variable */
-c-[k] { color: #990055 } /* Keyword */
-c-[l] { color: #000000 } /* Literal */
-c-[m] { color: #000000 } /* Literal.Number */
-c-[n] { color: #0077aa } /* Name */
-c-[o] { color: #999999 } /* Operator */
-c-[p] { color: #999999 } /* Punctuation */
-c-[s] { color: #a67f59 } /* Literal.String */
-c-[t] { color: #a67f59 } /* Literal.String.Single */
-c-[u] { color: #a67f59 } /* Literal.String.Double */
-c-[cp] { color: #708090 } /* Comment.Preproc */
-c-[c1] { color: #708090 } /* Comment.Single */
-c-[cs] { color: #708090 } /* Comment.Special */
-c-[kc] { color: #990055 } /* Keyword.Constant */
-c-[kn] { color: #990055 } /* Keyword.Namespace */
-c-[kp] { color: #990055 } /* Keyword.Pseudo */
-c-[kr] { color: #990055 } /* Keyword.Reserved */
-c-[ld] { color: #000000 } /* Literal.Date */
-c-[nc] { color: #0077aa } /* Name.Class */
-c-[no] { color: #0077aa } /* Name.Constant */
-c-[nd] { color: #0077aa } /* Name.Decorator */
-c-[ni] { color: #0077aa } /* Name.Entity */
-c-[ne] { color: #0077aa } /* Name.Exception */
-c-[nf] { color: #0077aa } /* Name.Function */
-c-[nl] { color: #0077aa } /* Name.Label */
-c-[nn] { color: #0077aa } /* Name.Namespace */
-c-[py] { color: #0077aa } /* Name.Property */
-c-[ow] { color: #999999 } /* Operator.Word */
-c-[mb] { color: #000000 } /* Literal.Number.Bin */
-c-[mf] { color: #000000 } /* Literal.Number.Float */
-c-[mh] { color: #000000 } /* Literal.Number.Hex */
-c-[mi] { color: #000000 } /* Literal.Number.Integer */
-c-[mo] { color: #000000 } /* Literal.Number.Oct */
-c-[sb] { color: #a67f59 } /* Literal.String.Backtick */
-c-[sc] { color: #a67f59 } /* Literal.String.Char */
-c-[sd] { color: #a67f59 } /* Literal.String.Doc */
-c-[se] { color: #a67f59 } /* Literal.String.Escape */
-c-[sh] { color: #a67f59 } /* Literal.String.Heredoc */
-c-[si] { color: #a67f59 } /* Literal.String.Interpol */
-c-[sx] { color: #a67f59 } /* Literal.String.Other */
-c-[sr] { color: #a67f59 } /* Literal.String.Regex */
-c-[ss] { color: #a67f59 } /* Literal.String.Symbol */
-c-[vc] { color: #0077aa } /* Name.Variable.Class */
-c-[vg] { color: #0077aa } /* Name.Variable.Global */
-c-[vi] { color: #0077aa } /* Name.Variable.Instance */
-c-[il] { color: #000000 } /* Literal.Number.Integer.Long */
-
-@media (prefers-color-scheme: dark) {
-    .highlight:not(.idl) { background: rgba(255, 255, 255, .05); }
-
-    c-[a] { color: #d33682 } /* Keyword.Declaration */
-    c-[b] { color: #d33682 } /* Keyword.Type */
-    c-[c] { color: #2aa198 } /* Comment */
-    c-[d] { color: #2aa198 } /* Comment.Multiline */
-    c-[e] { color: #268bd2 } /* Name.Attribute */
-    c-[f] { color: #b58900 } /* Name.Tag */
-    c-[g] { color: #cb4b16 } /* Name.Variable */
-    c-[k] { color: #d33682 } /* Keyword */
-    c-[l] { color: #657b83 } /* Literal */
-    c-[m] { color: #657b83 } /* Literal.Number */
-    c-[n] { color: #268bd2 } /* Name */
-    c-[o] { color: #657b83 } /* Operator */
-    c-[p] { color: #657b83 } /* Punctuation */
-    c-[s] { color: #6c71c4 } /* Literal.String */
-    c-[t] { color: #6c71c4 } /* Literal.String.Single */
-    c-[u] { color: #6c71c4 } /* Literal.String.Double */
-    c-[ch] { color: #2aa198 } /* Comment.Hashbang */
-    c-[cp] { color: #2aa198 } /* Comment.Preproc */
-    c-[cpf] { color: #2aa198 } /* Comment.PreprocFile */
-    c-[c1] { color: #2aa198 } /* Comment.Single */
-    c-[cs] { color: #2aa198 } /* Comment.Special */
-    c-[kc] { color: #d33682 } /* Keyword.Constant */
-    c-[kn] { color: #d33682 } /* Keyword.Namespace */
-    c-[kp] { color: #d33682 } /* Keyword.Pseudo */
-    c-[kr] { color: #d33682 } /* Keyword.Reserved */
-    c-[ld] { color: #657b83 } /* Literal.Date */
-    c-[nc] { color: #268bd2 } /* Name.Class */
-    c-[no] { color: #268bd2 } /* Name.Constant */
-    c-[nd] { color: #268bd2 } /* Name.Decorator */
-    c-[ni] { color: #268bd2 } /* Name.Entity */
-    c-[ne] { color: #268bd2 } /* Name.Exception */
-    c-[nf] { color: #268bd2 } /* Name.Function */
-    c-[nl] { color: #268bd2 } /* Name.Label */
-    c-[nn] { color: #268bd2 } /* Name.Namespace */
-    c-[py] { color: #268bd2 } /* Name.Property */
-    c-[ow] { color: #657b83 } /* Operator.Word */
-    c-[mb] { color: #657b83 } /* Literal.Number.Bin */
-    c-[mf] { color: #657b83 } /* Literal.Number.Float */
-    c-[mh] { color: #657b83 } /* Literal.Number.Hex */
-    c-[mi] { color: #657b83 } /* Literal.Number.Integer */
-    c-[mo] { color: #657b83 } /* Literal.Number.Oct */
-    c-[sa] { color: #6c71c4 } /* Literal.String.Affix */
-    c-[sb] { color: #6c71c4 } /* Literal.String.Backtick */
-    c-[sc] { color: #6c71c4 } /* Literal.String.Char */
-    c-[dl] { color: #6c71c4 } /* Literal.String.Delimiter */
-    c-[sd] { color: #6c71c4 } /* Literal.String.Doc */
-    c-[se] { color: #6c71c4 } /* Literal.String.Escape */
-    c-[sh] { color: #6c71c4 } /* Literal.String.Heredoc */
-    c-[si] { color: #6c71c4 } /* Literal.String.Interpol */
-    c-[sx] { color: #6c71c4 } /* Literal.String.Other */
-    c-[sr] { color: #6c71c4 } /* Literal.String.Regex */
-    c-[ss] { color: #6c71c4 } /* Literal.String.Symbol */
-    c-[fm] { color: #268bd2 } /* Name.Function.Magic */
-    c-[vc] { color: #cb4b16 } /* Name.Variable.Class */
-    c-[vg] { color: #cb4b16 } /* Name.Variable.Global */
-    c-[vi] { color: #cb4b16 } /* Name.Variable.Instance */
-    c-[vm] { color: #cb4b16 } /* Name.Variable.Magic */
-    c-[il] { color: #657b83 } /* Literal.Number.Integer.Long */
+  color-scheme: light dark;
 }
+
+pre[highlight], pre.highlight {
+  background-color: var(--syntax-background);
+  color: var(--syntax-foreground);
+}
+
+::highlight(comment),
+::highlight(quote) { color: var(--syntax-comment); }
+
+::highlight(keyword),
+::highlight(storage),
+::highlight(at-rule),
+::highlight(doctype),
+::highlight(important),
+::highlight(section) { color: var(--syntax-keyword); }
+
+::highlight(operator),
+::highlight(punctuation) { color: var(--syntax-operator); }
+
+::highlight(string),
+::highlight(regexp),
+::highlight(attribute-value),
+::highlight(link),
+::highlight(raw) { color: var(--syntax-string); }
+
+::highlight(numeric),
+::highlight(boolean),
+::highlight(constant),
+::highlight(symbol),
+::highlight(character-entity),
+::highlight(anchor),
+::highlight(entity) { color: var(--syntax-constant); }
+
+::highlight(function),
+::highlight(decorator),
+::highlight(animation) { color: var(--syntax-function); }
+
+::highlight(type),
+::highlight(support) { color: var(--syntax-type); }
+
+::highlight(variable),
+::highlight(interpolation) { color: var(--syntax-variable); }
+
+::highlight(property),
+::highlight(key),
+::highlight(attribute-name) { color: var(--syntax-property); }
+
+::highlight(tag) { color: var(--syntax-tag); }
+
+::highlight(selector) { color: var(--syntax-selector); }
+
+::highlight(inserted) { color: var(--syntax-inserted); }
+
+::highlight(deleted) { color: var(--syntax-deleted); }
 </style>
 <style>/* Boilerplate: style-var-click-highlighting */
 /*
@@ -735,9 +704,9 @@ var[data-var-color="6"] { --var-vg: #FFBCF2; }
 </style>
  <body class="h-entry">
   <div class="head">
-   <p data-fill-with="logo"><a class="logo" href="https://www.w3.org/"> <img alt="W3C" height="48" src="https://www.w3.org/StyleSheets/TR/2021/logos/W3C" width="72"> </a> </p>
-   <h1 class="p-name no-ref" id="title">HTMLVideoElement.requestVideoFrameCallback()</h1>
-   <p id="w3c-state"><a href="https://www.w3.org/standards/types#CG-DRAFT">Draft Community Group Report</a>, <time class="dt-updated" datetime="2024-08-02">2 August 2024</time></p>
+   <h1 class="no-ref p-name" id="title">HTMLVideoElement.requestVideoFrameCallback()</h1>
+   <p id="w3c-state"><a href="https://www.w3.org/standards/types/#CG-DRAFT">Draft Community Group Report</a>,
+    <time class="dt-updated" datetime="2026-12-29">29 December 2026</time></p>
    <div data-fill-with="spec-metadata">
     <dl>
      <dt>This version:
@@ -746,7 +715,7 @@ var[data-var-color="6"] { --var-vg: #FFBCF2; }
      <dd><a href="https://github.com/wicg/video-rvfc/issues/">GitHub</a>
      <dd><a href="#issues-index">Inline In Spec</a>
      <dt class="editor">Editor:
-     <dd class="editor p-author h-card vcard" data-editor-id="120583"><span class="p-name fn">Thomas Guilbert</span> (<a class="p-org org" href="https://google.com/">Google Inc.</a>)
+     <dd class="editor h-card p-author vcard" data-editor-id="120583"><span class="fn p-name">Thomas Guilbert</span> (<a class="org p-org" href="https://google.com/">Google Inc.</a>)
      <dt>Participate:
      <dd><a href="https://github.com/wicg/video-rvfc">Git Repository.</a>
      <dd><a href="https://github.com/wicg/video-rvfc/issues/new">File an issue.</a>
@@ -755,29 +724,35 @@ var[data-var-color="6"] { --var-vg: #FFBCF2; }
     </dl>
    </div>
    <div data-fill-with="warning"></div>
-   <p class="copyright" data-fill-with="copyright"><a href="https://www.w3.org/policies/#copyright">Copyright</a> © 2024 the Contributors to the HTMLVideoElement.requestVideoFrameCallback() Specification, published by the <a href="https://www.w3.org/community/wicg/">Web Platform Incubator Community Group</a> under the <a href="https://www.w3.org/community/about/agreements/cla/">W3C Community Contributor License Agreement (CLA)</a>.
-A human-readable <a href="http://www.w3.org/community/about/agreements/cla-deed/">summary</a> is available. </p>
+   <p class="copyright" data-fill-with="copyright"><a href="https://www.w3.org/policies/#copyright">Copyright</a> © 2026 the Contributors to the HTMLVideoElement.requestVideoFrameCallback() Specification, published by the <a href="https://www.w3.org/community/wicg/">Web Platform Incubator Community Group</a> under the <a href="https://www.w3.org/community/about/agreements/cla/">W3C Community Contributor License Agreement (CLA)</a>.
+A human-readable <a href="http://www.w3.org/community/about/agreements/cla-deed/">summary</a> is available.
+</p>
    <hr title="Separator for header">
   </div>
   <div class="p-summary" data-fill-with="abstract">
-   <h2 class="no-num no-toc no-ref heading settled" id="abstract"><span class="content">Abstract</span></h2>
+   <h2 class="heading no-num no-ref no-toc settled" id="abstract"><span class="content">Abstract</span></h2>
    <p>&lt;video>.requestVideoFrameCallback() allows web authors to be notified when a frame has been presented for composition.</p>
   </div>
   <div data-fill-with="at-risk"></div>
-  <h2 class="no-num no-toc no-ref heading settled" id="status"><span class="content">Status of this document</span></h2>
+  <h2 class="heading no-num no-ref no-toc settled" id="status"><span class="content">Status of this document</span></h2>
   <div data-fill-with="status">
-   <p> This specification was published by the <a href="https://www.w3.org/community/wicg/">Web Platform Incubator Community Group</a>.
+   <p>
+  This specification was published by the <a href="https://www.w3.org/community/wicg/">Web Platform Incubator Community Group</a>.
   It is not a W3C Standard nor is it on the W3C Standards Track.
 
-  Please note that under the <a href="https://www.w3.org/community/about/agreements/cla/">W3C Community Contributor License Agreement (CLA)</a> there is a limited opt-out and other conditions apply.
+  Please note that under the
+  <a href="https://www.w3.org/community/about/agreements/cla/">W3C Community Contributor License Agreement (CLA)</a>
+  there is a limited opt-out and other conditions apply.
 
-  Learn more about <a href="http://www.w3.org/community/">W3C Community and Business Groups</a>. </p>
+  Learn more about
+  <a href="http://www.w3.org/community/">W3C Community and Business Groups</a>.
+</p>
    <p></p>
   </div>
   <div data-fill-with="at-risk"></div>
   <nav data-fill-with="table-of-contents" id="toc">
-   <h2 class="no-num no-toc no-ref" id="contents">Table of Contents</h2>
-   <ol class="toc" role="directory">
+   <h2 class="no-num no-ref no-toc" id="contents">Table of Contents</h2>
+   <ol class="toc">
     <li><a href="#introduction"><span class="secno">1</span> <span class="content">Introduction</span></a>
     <li>
      <a href="#video-frame-callback-metadata"><span class="secno">2</span> <span class="content">VideoFrameCallbackMetadata</span></a>
@@ -813,7 +788,7 @@ A human-readable <a href="http://www.w3.org/community/about/agreements/cla-deed/
      <a href="#references"><span class="secno"></span> <span class="content">References</span></a>
      <ol class="toc">
       <li><a href="#normative"><span class="secno"></span> <span class="content">Normative References</span></a>
-      <li><a href="#informative"><span class="secno"></span> <span class="content">Informative References</span></a>
+      <li><a href="#informative"><span class="secno"></span> <span class="content">Non-Normative References</span></a>
      </ol>
     <li><a href="#idl-index"><span class="secno"></span> <span class="content">IDL Index</span></a>
     <li><a href="#issues-index"><span class="secno"></span> <span class="content">Issues Index</span></a>
@@ -823,9 +798,12 @@ A human-readable <a href="http://www.w3.org/community/about/agreements/cla-deed/
    <h2 class="heading settled" data-level="1" id="introduction"><span class="secno">1. </span><span class="content">Introduction</span><a class="self-link" href="#introduction"></a></h2>
    <p><em>This section is non-normative</em></p>
    <p>This is a proposal to add a <code class="idl"><a data-link-type="idl" href="#dom-htmlvideoelement-requestvideoframecallback" id="ref-for-dom-htmlvideoelement-requestvideoframecallback">requestVideoFrameCallback()</a></code> method to the <code class="idl"><a data-link-type="idl" href="https://html.spec.whatwg.org/multipage/media.html#htmlvideoelement" id="ref-for-htmlvideoelement">HTMLVideoElement</a></code>.</p>
-   <p>This method allows web authors to register a <code class="idl"><a data-link-type="idl" href="#callbackdef-videoframerequestcallback" id="ref-for-callbackdef-videoframerequestcallback">callback</a></code> which runs in the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering" id="ref-for-update-the-rendering">rendering steps</a>, when a new video frame is sent to the compositor. The
-new <code class="idl"><a data-link-type="idl" href="#callbackdef-videoframerequestcallback" id="ref-for-callbackdef-videoframerequestcallback①">callbacks</a></code> are executed immediately before existing <code class="idl"><a data-link-type="idl" href="https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#animationframeprovider" id="ref-for-animationframeprovider">window.requestAnimationFrame()</a></code> callbacks. Changes made from within both
-callback types within the same <a data-link-type="dfn">turn of the event loop</a> will be visible on
+   <p>This method allows web authors to register a <code class="idl"><a data-link-type="idl" href="#callbackdef-videoframerequestcallback" id="ref-for-callbackdef-videoframerequestcallback">callback</a></code> which runs in the
+<a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering" id="ref-for-update-the-rendering">rendering steps</a>, when a new video frame is sent to the compositor. The
+new <code class="idl"><a data-link-type="idl" href="#callbackdef-videoframerequestcallback" id="ref-for-callbackdef-videoframerequestcallback①">callbacks</a></code> are executed immediately before existing
+<code class="idl"><a data-link-type="idl" href="https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#animationframeprovider" id="ref-for-animationframeprovider">window.requestAnimationFrame()</a></code> callbacks. Changes made from within both
+callback types within the same <u class="link-error" title="LINK ERROR: No &apos;dfn&apos; refs found for &apos;event loop processing model&apos; that are marked for export.
+  (Possible specs this could be from: html)">turn of the event loop</u> will be visible on
 screen at the same time, with the next v-sync.</p>
    <p>Drawing operations (e.g. drawing a video frame to a <code class="idl"><a data-link-type="idl" href="https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#canvas" id="ref-for-canvas">canvas</a></code> via <code class="idl"><a data-link-type="idl" href="https://html.spec.whatwg.org/multipage/canvas.html#dom-context-2d-drawimage" id="ref-for-dom-context-2d-drawimage">drawImage()</a></code>) made through this
 API will be synchronized as a <em>best effort</em> with the video playing on screen. <em>Best effort</em> in this case
@@ -839,20 +817,20 @@ to <em>now</em>, as opposed to roughly one v-sync in the future.</p>
    <p>The <code class="idl"><a data-link-type="idl" href="#callbackdef-videoframerequestcallback" id="ref-for-callbackdef-videoframerequestcallback③">VideoFrameRequestCallback</a></code> also provides useful <code class="idl"><a data-link-type="idl" href="#dictdef-videoframecallbackmetadata" id="ref-for-dictdef-videoframecallbackmetadata">metadata</a></code> about the video
 frame that was most recently presented for composition, which can be used for automated metrics analysis.</p>
    <h2 class="heading settled" data-level="2" id="video-frame-callback-metadata"><span class="secno">2. </span><span class="content">VideoFrameCallbackMetadata</span><a class="self-link" href="#video-frame-callback-metadata"></a></h2>
-<pre class="idl highlight def"><c- b>dictionary</c-> <dfn class="dfn-paneled idl-code" data-dfn-type="dictionary" data-export id="dictdef-videoframecallbackmetadata"><code><c- g>VideoFrameCallbackMetadata</c-></code></dfn> {
-  <c- b>required</c-> <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#dom-domhighrestimestamp" id="ref-for-dom-domhighrestimestamp"><c- n>DOMHighResTimeStamp</c-></a> <a class="idl-code" data-link-type="dict-member" data-type="DOMHighResTimeStamp" href="#dom-videoframecallbackmetadata-presentationtime" id="ref-for-dom-videoframecallbackmetadata-presentationtime"><c- g>presentationTime</c-></a>;
-  <c- b>required</c-> <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#dom-domhighrestimestamp" id="ref-for-dom-domhighrestimestamp①"><c- n>DOMHighResTimeStamp</c-></a> <a class="idl-code" data-link-type="dict-member" data-type="DOMHighResTimeStamp" href="#dom-videoframecallbackmetadata-expecteddisplaytime" id="ref-for-dom-videoframecallbackmetadata-expecteddisplaytime①"><c- g>expectedDisplayTime</c-></a>;
+<pre class="def highlight idl" data-language="webidl">dictionary <dfn class="dfn-paneled idl-code" data-dfn-type="dictionary" data-export id="dictdef-videoframecallbackmetadata"><code>VideoFrameCallbackMetadata</code></dfn> {
+  required <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#typedefdef-domhighrestimestamp" id="ref-for-typedefdef-domhighrestimestamp">DOMHighResTimeStamp</a> <a class="idl-code" data-link-type="dict-member" href="#dom-videoframecallbackmetadata-presentationtime" id="ref-for-dom-videoframecallbackmetadata-presentationtime">presentationTime</a>;
+  required <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#typedefdef-domhighrestimestamp" id="ref-for-typedefdef-domhighrestimestamp①">DOMHighResTimeStamp</a> <a class="idl-code" data-link-type="dict-member" href="#dom-videoframecallbackmetadata-expecteddisplaytime" id="ref-for-dom-videoframecallbackmetadata-expecteddisplaytime①">expectedDisplayTime</a>;
 
-  <c- b>required</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long" id="ref-for-idl-unsigned-long"><c- b>unsigned</c-> <c- b>long</c-></a> <a class="idl-code" data-link-type="dict-member" data-type="unsigned long" href="#dom-videoframecallbackmetadata-width" id="ref-for-dom-videoframecallbackmetadata-width"><c- g>width</c-></a>;
-  <c- b>required</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long" id="ref-for-idl-unsigned-long①"><c- b>unsigned</c-> <c- b>long</c-></a> <a class="idl-code" data-link-type="dict-member" data-type="unsigned long" href="#dom-videoframecallbackmetadata-height" id="ref-for-dom-videoframecallbackmetadata-height"><c- g>height</c-></a>;
-  <c- b>required</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-double" id="ref-for-idl-double"><c- b>double</c-></a> <a class="idl-code" data-link-type="dict-member" data-type="double" href="#dom-videoframecallbackmetadata-mediatime" id="ref-for-dom-videoframecallbackmetadata-mediatime"><c- g>mediaTime</c-></a>;
+  required <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long" id="ref-for-idl-unsigned-long">unsigned long</a> <a class="idl-code" data-link-type="dict-member" href="#dom-videoframecallbackmetadata-width" id="ref-for-dom-videoframecallbackmetadata-width">width</a>;
+  required <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long" id="ref-for-idl-unsigned-long①">unsigned long</a> <a class="idl-code" data-link-type="dict-member" href="#dom-videoframecallbackmetadata-height" id="ref-for-dom-videoframecallbackmetadata-height">height</a>;
+  required <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-double" id="ref-for-idl-double">double</a> <a class="idl-code" data-link-type="dict-member" href="#dom-videoframecallbackmetadata-mediatime" id="ref-for-dom-videoframecallbackmetadata-mediatime">mediaTime</a>;
 
-  <c- b>required</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long" id="ref-for-idl-unsigned-long②"><c- b>unsigned</c-> <c- b>long</c-></a> <a class="idl-code" data-link-type="dict-member" data-type="unsigned long" href="#dom-videoframecallbackmetadata-presentedframes" id="ref-for-dom-videoframecallbackmetadata-presentedframes①"><c- g>presentedFrames</c-></a>;
-  <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-double" id="ref-for-idl-double①"><c- b>double</c-></a> <a class="idl-code" data-link-type="dict-member" data-type="double" href="#dom-videoframecallbackmetadata-processingduration" id="ref-for-dom-videoframecallbackmetadata-processingduration"><c- g>processingDuration</c-></a>;
+  required <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long" id="ref-for-idl-unsigned-long②">unsigned long</a> <a class="idl-code" data-link-type="dict-member" href="#dom-videoframecallbackmetadata-presentedframes" id="ref-for-dom-videoframecallbackmetadata-presentedframes①">presentedFrames</a>;
+  <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-double" id="ref-for-idl-double①">double</a> <a class="idl-code" data-link-type="dict-member" href="#dom-videoframecallbackmetadata-processingduration" id="ref-for-dom-videoframecallbackmetadata-processingduration">processingDuration</a>;
 
-  <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#dom-domhighrestimestamp" id="ref-for-dom-domhighrestimestamp②"><c- n>DOMHighResTimeStamp</c-></a> <a class="idl-code" data-link-type="dict-member" data-type="DOMHighResTimeStamp" href="#dom-videoframecallbackmetadata-capturetime" id="ref-for-dom-videoframecallbackmetadata-capturetime"><c- g>captureTime</c-></a>;
-  <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#dom-domhighrestimestamp" id="ref-for-dom-domhighrestimestamp③"><c- n>DOMHighResTimeStamp</c-></a> <a class="idl-code" data-link-type="dict-member" data-type="DOMHighResTimeStamp" href="#dom-videoframecallbackmetadata-receivetime" id="ref-for-dom-videoframecallbackmetadata-receivetime"><c- g>receiveTime</c-></a>;
-  <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long" id="ref-for-idl-unsigned-long③"><c- b>unsigned</c-> <c- b>long</c-></a> <a class="idl-code" data-link-type="dict-member" data-type="unsigned long" href="#dom-videoframecallbackmetadata-rtptimestamp" id="ref-for-dom-videoframecallbackmetadata-rtptimestamp"><c- g>rtpTimestamp</c-></a>;
+  <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#typedefdef-domhighrestimestamp" id="ref-for-typedefdef-domhighrestimestamp②">DOMHighResTimeStamp</a> <a class="idl-code" data-link-type="dict-member" href="#dom-videoframecallbackmetadata-capturetime" id="ref-for-dom-videoframecallbackmetadata-capturetime">captureTime</a>;
+  <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#typedefdef-domhighrestimestamp" id="ref-for-typedefdef-domhighrestimestamp③">DOMHighResTimeStamp</a> <a class="idl-code" data-link-type="dict-member" href="#dom-videoframecallbackmetadata-receivetime" id="ref-for-dom-videoframecallbackmetadata-receivetime">receiveTime</a>;
+  <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long" id="ref-for-idl-unsigned-long③">unsigned long</a> <a class="idl-code" data-link-type="dict-member" href="#dom-videoframecallbackmetadata-rtptimestamp" id="ref-for-dom-videoframecallbackmetadata-rtptimestamp">rtpTimestamp</a>;
 };
 </pre>
    <h3 class="heading settled" data-level="2.1" id="video-frame-callback-metadata-definitions"><span class="secno">2.1. </span><span class="content">Definitions</span><a class="self-link" href="#video-frame-callback-metadata-definitions"></a></h3>
@@ -861,10 +839,10 @@ ratio adjustments. They are different from <a data-link-type="dfn" href="https:/
 adjustments.</p>
    <h3 class="heading settled" data-level="2.2" id="video-frame-callback-metadata-attributes"><span class="secno">2.2. </span><span class="content">Attributes</span><a class="self-link" href="#video-frame-callback-metadata-attributes"></a></h3>
    <dl>
-    <dt data-md><dfn class="dfn-paneled idl-code" data-dfn-for="VideoFrameCallbackMetadata" data-dfn-type="dict-member" data-export id="dom-videoframecallbackmetadata-presentationtime"><code>presentationTime</code></dfn>, <span> of type <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#dom-domhighrestimestamp" id="ref-for-dom-domhighrestimestamp④">DOMHighResTimeStamp</a></span>
+    <dt data-md><dfn class="dfn-paneled idl-code" data-dfn-for="VideoFrameCallbackMetadata" data-dfn-type="dict-member" data-export id="dom-videoframecallbackmetadata-presentationtime"><code>presentationTime</code></dfn>, <span> of type <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#typedefdef-domhighrestimestamp" id="ref-for-typedefdef-domhighrestimestamp④">DOMHighResTimeStamp</a></span>
     <dd data-md>
      <p>The time at which the user agent submitted the frame for composition.</p>
-    <dt data-md><dfn class="dfn-paneled idl-code" data-dfn-for="VideoFrameCallbackMetadata" data-dfn-type="dict-member" data-export id="dom-videoframecallbackmetadata-expecteddisplaytime"><code>expectedDisplayTime</code></dfn>, <span> of type <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#dom-domhighrestimestamp" id="ref-for-dom-domhighrestimestamp⑤">DOMHighResTimeStamp</a></span>
+    <dt data-md><dfn class="dfn-paneled idl-code" data-dfn-for="VideoFrameCallbackMetadata" data-dfn-type="dict-member" data-export id="dom-videoframecallbackmetadata-expecteddisplaytime"><code>expectedDisplayTime</code></dfn>, <span> of type <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#typedefdef-domhighrestimestamp" id="ref-for-typedefdef-domhighrestimestamp⑤">DOMHighResTimeStamp</a></span>
     <dd data-md>
      <p>The time at which the user agent expects the frame to be visible.</p>
     <dt data-md><dfn class="dfn-paneled idl-code" data-dfn-for="VideoFrameCallbackMetadata" data-dfn-type="dict-member" data-export id="dom-videoframecallbackmetadata-width"><code>width</code></dfn>, <span> of type <a data-link-type="idl-name" href="https://webidl.spec.whatwg.org/#idl-unsigned-long" id="ref-for-idl-unsigned-long④">unsigned long</a></span>
@@ -874,8 +852,11 @@ adjustments.</p>
     <dd data-md>
      <p>The height of the video frame, in <a data-link-type="dfn" href="#media-pixels" id="ref-for-media-pixels①">media pixels</a>.</p>
    </dl>
-   <p class="note" role="note"><span class="marker">Note:</span> <code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-width" id="ref-for-dom-videoframecallbackmetadata-width①">width</a></code> and <code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-height" id="ref-for-dom-videoframecallbackmetadata-height①">height</a></code> might differ from <code class="idl"><a data-link-type="idl" href="https://html.spec.whatwg.org/multipage/media.html#dom-video-videowidth" id="ref-for-dom-video-videowidth">videoWidth</a></code> and <code class="idl"><a data-link-type="idl" href="https://html.spec.whatwg.org/multipage/media.html#dom-video-videoheight" id="ref-for-dom-video-videoheight">videoHeight</a></code> in certain cases (e.g, an anamorphic video might
-have rectangular pixels). When a calling <a href="https://developer.mozilla.org/en-US/docs/Web/API/WebGLRenderingContext/texImage2D"><code>texImage2D()</code></a>, <code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-width" id="ref-for-dom-videoframecallbackmetadata-width②">width</a></code> and <code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-height" id="ref-for-dom-videoframecallbackmetadata-height②">height</a></code> are the dimensions used to copy the video’s <a data-link-type="dfn" href="#media-pixels" id="ref-for-media-pixels②">media pixels</a> to the texture,
+   <p class="note" role="note"><span class="marker">Note:</span> <code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-width" id="ref-for-dom-videoframecallbackmetadata-width①">width</a></code> and <code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-height" id="ref-for-dom-videoframecallbackmetadata-height①">height</a></code> might differ from <code class="idl"><a data-link-type="idl" href="https://html.spec.whatwg.org/multipage/media.html#dom-video-videowidth" id="ref-for-dom-video-videowidth">videoWidth</a></code> and
+<code class="idl"><a data-link-type="idl" href="https://html.spec.whatwg.org/multipage/media.html#dom-video-videoheight" id="ref-for-dom-video-videoheight">videoHeight</a></code> in certain cases (e.g, an anamorphic video might
+have rectangular pixels). When a calling
+<a href="https://developer.mozilla.org/en-US/docs/Web/API/WebGLRenderingContext/texImage2D"><code>texImage2D()</code></a>,
+<code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-width" id="ref-for-dom-videoframecallbackmetadata-width②">width</a></code> and <code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-height" id="ref-for-dom-videoframecallbackmetadata-height②">height</a></code> are the dimensions used to copy the video’s <a data-link-type="dfn" href="#media-pixels" id="ref-for-media-pixels②">media pixels</a> to the texture,
 while <code class="idl"><a data-link-type="idl" href="https://html.spec.whatwg.org/multipage/media.html#dom-video-videowidth" id="ref-for-dom-video-videowidth①">videoWidth</a></code> and <code class="idl"><a data-link-type="idl" href="https://html.spec.whatwg.org/multipage/media.html#dom-video-videoheight" id="ref-for-dom-video-videoheight①">videoHeight</a></code> can
 be used to determine the aspect ratio to use, when using the texture.</p>
    <dl>
@@ -900,7 +881,7 @@ conversion and/or staging into GPU backed memory.</p>
     <dd data-md>
      <p>SHOULD be present. In some cases, user-agents might not be able to surface this information since
 portions of the media pipeline might be owned by the OS.</p>
-    <dt data-md><dfn class="dfn-paneled idl-code" data-dfn-for="VideoFrameCallbackMetadata" data-dfn-type="dict-member" data-export id="dom-videoframecallbackmetadata-capturetime"><code>captureTime</code></dfn>, <span> of type <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#dom-domhighrestimestamp" id="ref-for-dom-domhighrestimestamp⑥">DOMHighResTimeStamp</a></span>
+    <dt data-md><dfn class="dfn-paneled idl-code" data-dfn-for="VideoFrameCallbackMetadata" data-dfn-type="dict-member" data-export id="dom-videoframecallbackmetadata-capturetime"><code>captureTime</code></dfn>, <span> of type <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#typedefdef-domhighrestimestamp" id="ref-for-typedefdef-domhighrestimestamp⑥">DOMHighResTimeStamp</a></span>
     <dd data-md>
      <p>For video frames coming from a local source, this is the time at which
 the frame was captured by the camera.
@@ -911,7 +892,7 @@ in RFC 3550 Section 6.4.1, or by other alternative means if use by
 RTCP SR isn’t feasible.</p>
     <dd data-md>
      <p>SHOULD be present for WebRTC or getUserMedia applications, and absent otherwise.</p>
-    <dt data-md><dfn class="dfn-paneled idl-code" data-dfn-for="VideoFrameCallbackMetadata" data-dfn-type="dict-member" data-export id="dom-videoframecallbackmetadata-receivetime"><code>receiveTime</code></dfn>, <span> of type <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#dom-domhighrestimestamp" id="ref-for-dom-domhighrestimestamp⑦">DOMHighResTimeStamp</a></span>
+    <dt data-md><dfn class="dfn-paneled idl-code" data-dfn-for="VideoFrameCallbackMetadata" data-dfn-type="dict-member" data-export id="dom-videoframecallbackmetadata-receivetime"><code>receiveTime</code></dfn>, <span> of type <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#typedefdef-domhighrestimestamp" id="ref-for-typedefdef-domhighrestimestamp⑦">DOMHighResTimeStamp</a></span>
     <dd data-md>
      <p>For video frames coming from a remote source, this is the
 time the encoded frame was received by the platform, i.e., the time at
@@ -927,13 +908,13 @@ and absent otherwise.</p>
 and absent otherwise.</p>
    </dl>
    <h2 class="heading settled" data-level="3" id="video-frame-request-callback"><span class="secno">3. </span><span class="content">VideoFrameRequestCallback</span><a class="self-link" href="#video-frame-request-callback"></a></h2>
-<pre class="idl highlight def"><c- b>callback</c-> <dfn class="dfn-paneled idl-code" data-dfn-type="callback" data-export id="callbackdef-videoframerequestcallback"><code><c- g>VideoFrameRequestCallback</c-></code></dfn> = <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-undefined" id="ref-for-idl-undefined"><c- b>undefined</c-></a>(<a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#dom-domhighrestimestamp" id="ref-for-dom-domhighrestimestamp⑧"><c- n>DOMHighResTimeStamp</c-></a> <dfn class="dfn-paneled idl-code" data-dfn-for="VideoFrameRequestCallback" data-dfn-type="argument" data-export id="dom-videoframerequestcallback-now"><code><c- g>now</c-></code></dfn>, <a data-link-type="idl-name" href="#dictdef-videoframecallbackmetadata" id="ref-for-dictdef-videoframecallbackmetadata①"><c- n>VideoFrameCallbackMetadata</c-></a> <dfn class="dfn-paneled idl-code" data-dfn-for="VideoFrameRequestCallback" data-dfn-type="argument" data-export id="dom-videoframerequestcallback-metadata"><code><c- g>metadata</c-></code></dfn>);
+<pre class="def highlight idl" data-language="webidl">callback <dfn class="dfn-paneled idl-code" data-dfn-type="callback" data-export id="callbackdef-videoframerequestcallback"><code>VideoFrameRequestCallback</code></dfn> = <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-undefined" id="ref-for-idl-undefined">undefined</a>(<a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#typedefdef-domhighrestimestamp" id="ref-for-typedefdef-domhighrestimestamp⑧">DOMHighResTimeStamp</a> <dfn class="dfn-paneled idl-code" data-dfn-for="VideoFrameRequestCallback" data-dfn-type="argument" data-export id="dom-videoframerequestcallback-now"><code>now</code></dfn>, <a data-link-type="idl-name" href="#dictdef-videoframecallbackmetadata" id="ref-for-dictdef-videoframecallbackmetadata①">VideoFrameCallbackMetadata</a> <dfn class="dfn-paneled idl-code" data-dfn-for="VideoFrameRequestCallback" data-dfn-type="argument" data-export id="dom-videoframerequestcallback-metadata"><code>metadata</code></dfn>);
 </pre>
    <p>Each <code class="idl"><a data-link-type="idl" href="#callbackdef-videoframerequestcallback" id="ref-for-callbackdef-videoframerequestcallback⑤">VideoFrameRequestCallback</a></code> object has a <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="canceled">canceled</dfn> boolean initially set to false.</p>
    <h2 class="heading settled" data-level="4" id="video-rvfc"><span class="secno">4. </span><span class="content">HTMLVideoElement.requestVideoFrameCallback()</span><a class="self-link" href="#video-rvfc"></a></h2>
-<pre class="idl highlight def"><c- b>partial</c-> <c- b>interface</c-> <a class="idl-code" data-link-type="interface" href="https://html.spec.whatwg.org/multipage/media.html#htmlvideoelement" id="ref-for-htmlvideoelement①"><c- g>HTMLVideoElement</c-></a> {
-    <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long" id="ref-for-idl-unsigned-long⑧"><c- b>unsigned</c-> <c- b>long</c-></a> <a class="idl-code" data-link-type="method" href="#dom-htmlvideoelement-requestvideoframecallback" id="ref-for-dom-htmlvideoelement-requestvideoframecallback①"><c- g>requestVideoFrameCallback</c-></a>(<a data-link-type="idl-name" href="#callbackdef-videoframerequestcallback" id="ref-for-callbackdef-videoframerequestcallback⑥"><c- n>VideoFrameRequestCallback</c-></a> <dfn class="dfn-paneled idl-code" data-dfn-for="HTMLVideoElement/requestVideoFrameCallback(callback)" data-dfn-type="argument" data-export id="dom-htmlvideoelement-requestvideoframecallback-callback-callback"><code><c- g>callback</c-></code></dfn>);
-    <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-undefined" id="ref-for-idl-undefined①"><c- b>undefined</c-></a> <a class="idl-code" data-link-type="method" href="#dom-htmlvideoelement-cancelvideoframecallback" id="ref-for-dom-htmlvideoelement-cancelvideoframecallback"><c- g>cancelVideoFrameCallback</c-></a>(<a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long" id="ref-for-idl-unsigned-long⑨"><c- b>unsigned</c-> <c- b>long</c-></a> <dfn class="dfn-paneled idl-code" data-dfn-for="HTMLVideoElement/cancelVideoFrameCallback(handle)" data-dfn-type="argument" data-export id="dom-htmlvideoelement-cancelvideoframecallback-handle-handle"><code><c- g>handle</c-></code></dfn>);
+<pre class="def highlight idl" data-language="webidl">partial interface <a class="idl-code" data-link-type="interface" href="https://html.spec.whatwg.org/multipage/media.html#htmlvideoelement" id="ref-for-htmlvideoelement①">HTMLVideoElement</a> {
+    <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long" id="ref-for-idl-unsigned-long⑧">unsigned long</a> <a class="idl-code" data-link-type="method" href="#dom-htmlvideoelement-requestvideoframecallback" id="ref-for-dom-htmlvideoelement-requestvideoframecallback①">requestVideoFrameCallback</a>(<a data-link-type="idl-name" href="#callbackdef-videoframerequestcallback" id="ref-for-callbackdef-videoframerequestcallback⑥">VideoFrameRequestCallback</a> <dfn class="dfn-paneled idl-code" data-dfn-for="HTMLVideoElement/requestVideoFrameCallback(callback)" data-dfn-type="argument" data-export id="dom-htmlvideoelement-requestvideoframecallback-callback-callback"><code>callback</code></dfn>);
+    <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-undefined" id="ref-for-idl-undefined①">undefined</a> <a class="idl-code" data-link-type="method" href="#dom-htmlvideoelement-cancelvideoframecallback" id="ref-for-dom-htmlvideoelement-cancelvideoframecallback">cancelVideoFrameCallback</a>(<a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long" id="ref-for-idl-unsigned-long⑨">unsigned long</a> <dfn class="dfn-paneled idl-code" data-dfn-for="HTMLVideoElement/cancelVideoFrameCallback(handle)" data-dfn-type="argument" data-export id="dom-htmlvideoelement-cancelvideoframecallback-handle-handle"><code>handle</code></dfn>);
 };
 </pre>
    <h3 class="heading settled" data-level="4.1" id="video-rvfc-methods"><span class="secno">4.1. </span><span class="content">Methods</span><a class="self-link" href="#video-rvfc-methods"></a></h3>
@@ -950,9 +931,9 @@ callback identifier</dfn>, which are both numbers which are initially zero.</p>
        <p>Let <var>video</var> be the <code class="idl"><a data-link-type="idl" href="https://html.spec.whatwg.org/multipage/media.html#htmlvideoelement" id="ref-for-htmlvideoelement③">HTMLVideoElement</a></code> on which <code>requestVideoFrameCallback</code> is
   invoked.</p>
       <li data-md>
-       <p>Increment <var>video</var>’s <code class="idl"><a data-link-type="idl" href="https://dom.spec.whatwg.org/#dom-node-ownerdocument" id="ref-for-dom-node-ownerdocument">ownerDocument</a></code>'s <a data-link-type="dfn" href="#video-frame-request-callback-identifier" id="ref-for-video-frame-request-callback-identifier">video frame request callback identifier</a> by one.</p>
+       <p>Increment <var>video</var>’s <code class="idl"><a data-link-type="idl" href="https://dom.spec.whatwg.org/#dom-node-ownerdocument" id="ref-for-dom-node-ownerdocument">ownerDocument</a></code>’s <a data-link-type="dfn" href="#video-frame-request-callback-identifier" id="ref-for-video-frame-request-callback-identifier">video frame request callback identifier</a> by one.</p>
       <li data-md>
-       <p>Let <var>callbackId</var> be <var>video</var>’s <code class="idl"><a data-link-type="idl" href="https://dom.spec.whatwg.org/#dom-node-ownerdocument" id="ref-for-dom-node-ownerdocument①">ownerDocument</a></code>'s <a data-link-type="dfn" href="#video-frame-request-callback-identifier" id="ref-for-video-frame-request-callback-identifier①">video frame request callback identifier</a></p>
+       <p>Let <var>callbackId</var> be <var>video</var>’s <code class="idl"><a data-link-type="idl" href="https://dom.spec.whatwg.org/#dom-node-ownerdocument" id="ref-for-dom-node-ownerdocument①">ownerDocument</a></code>’s <a data-link-type="dfn" href="#video-frame-request-callback-identifier" id="ref-for-video-frame-request-callback-identifier①">video frame request callback identifier</a></p>
       <li data-md>
        <p>Append <var>callback</var> to <var>video</var>’s <a data-link-type="dfn" href="#list-of-video-frame-request-callbacks" id="ref-for-list-of-video-frame-request-callbacks">list of video frame request callbacks</a>, associated with <var>callbackId</var>.</p>
       <li data-md>
@@ -972,15 +953,16 @@ callback identifier</dfn>, which are both numbers which are initially zero.</p>
      </ol>
    </dl>
    <h3 class="heading settled" data-level="4.2" id="video-rvfc-procedures"><span class="secno">4.2. </span><span class="content">Procedures</span><a class="self-link" href="#video-rvfc-procedures"></a></h3>
-   <p>An <code class="idl"><a data-link-type="idl" href="https://html.spec.whatwg.org/multipage/media.html#htmlvideoelement" id="ref-for-htmlvideoelement⑤">HTMLVideoElement</a></code> is considered to be an <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="associated-video-element">associated video element</dfn> of a <code class="idl"><a data-link-type="idl" href="https://dom.spec.whatwg.org/#document" id="ref-for-document">Document</a></code> <var>doc</var> if its <code class="idl"><a data-link-type="idl" href="https://dom.spec.whatwg.org/#dom-node-ownerdocument" id="ref-for-dom-node-ownerdocument②">ownerDocument</a></code> attribute is the same as <var>doc</var>.</p>
+   <p>An <code class="idl"><a data-link-type="idl" href="https://html.spec.whatwg.org/multipage/media.html#htmlvideoelement" id="ref-for-htmlvideoelement⑤">HTMLVideoElement</a></code> is considered to be an <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="associated-video-element">associated video element</dfn> of a <code class="idl"><a data-link-type="idl" href="https://dom.spec.whatwg.org/#document" id="ref-for-document">Document</a></code>
+<var>doc</var> if its <code class="idl"><a data-link-type="idl" href="https://dom.spec.whatwg.org/#dom-node-ownerdocument" id="ref-for-dom-node-ownerdocument②">ownerDocument</a></code> attribute is the same as <var>doc</var>.</p>
    <div class="algorithm" data-algorithm="video-rvfc-rendering-step">
-    <p class="issue" id="issue-9a108000"><a class="self-link" href="#issue-9a108000"></a> This spec should eventually be merged into the HTML spec, and we should directly call <a data-link-type="dfn" href="#run-the-video-frame-request-callbacks" id="ref-for-run-the-video-frame-request-callbacks">run the
-video frame request callbacks</a> from the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering" id="ref-for-update-the-rendering①">update the rendering</a> steps. This procedure describes
+    <p class="issue" id="issue-f08ac7e5"><a class="self-link" href="#issue-f08ac7e5"></a> This spec should eventually be merged into the HTML spec, and we should directly call <a data-link-type="dfn" href="#run-the-video-frame-request-callbacks" id="ref-for-run-the-video-frame-request-callbacks">run the video frame request callbacks</a> from the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering" id="ref-for-update-the-rendering①">update the rendering</a> steps. This procedure describes
 where and how to invoke the algorithm in the meantime.</p>
     <p>When the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering" id="ref-for-update-the-rendering②">update the rendering</a> algorithm is invoked, run this new step:</p>
     <ul>
      <li data-md>
-      <p>For each <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/document-sequences.html#fully-active" id="ref-for-fully-active">fully active</a> <code class="idl"><a data-link-type="idl" href="https://dom.spec.whatwg.org/#document" id="ref-for-document①">Document</a></code> in <var>docs</var>, for each <a data-link-type="dfn" href="#associated-video-element" id="ref-for-associated-video-element">associated video element</a> for that <code class="idl"><a data-link-type="idl" href="https://dom.spec.whatwg.org/#document" id="ref-for-document②">Document</a></code>, <a data-link-type="dfn" href="#run-the-video-frame-request-callbacks" id="ref-for-run-the-video-frame-request-callbacks①">run the video frame request callbacks</a> passing <var>now</var> as the timestamp.</p>
+      <p>For each <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/document-sequences.html#fully-active" id="ref-for-fully-active">fully active</a> <code class="idl"><a data-link-type="idl" href="https://dom.spec.whatwg.org/#document" id="ref-for-document①">Document</a></code> in <var>docs</var>, for each <a data-link-type="dfn" href="#associated-video-element" id="ref-for-associated-video-element">associated video element</a> for that
+<code class="idl"><a data-link-type="idl" href="https://dom.spec.whatwg.org/#document" id="ref-for-document②">Document</a></code>, <a data-link-type="dfn" href="#run-the-video-frame-request-callbacks" id="ref-for-run-the-video-frame-request-callbacks①">run the video frame request callbacks</a> passing <var>now</var> as the timestamp.</p>
     </ul>
     <p>immediately before this existing step:</p>
     <ul>
@@ -993,8 +975,8 @@ where and how to invoke the algorithm in the meantime.</p>
     <p class="note" role="note"><span class="marker">Note:</span> The effective rate at which <code class="idl"><a data-link-type="idl" href="#callbackdef-videoframerequestcallback" id="ref-for-callbackdef-videoframerequestcallback⑦">callbacks</a></code> are run is the lesser rate
 between the video’s rate and the browser’s rate. When the video rate is lower than the browser rate,
 the <code class="idl"><a data-link-type="idl" href="#callbackdef-videoframerequestcallback" id="ref-for-callbackdef-videoframerequestcallback⑧">callbacks</a></code>' rate is limited by the frequency at which new frames are
-presented. When the video rate is greater than the browser rate, the <code class="idl"><a data-link-type="idl" href="#callbackdef-videoframerequestcallback" id="ref-for-callbackdef-videoframerequestcallback⑨">callbacks</a></code>' rate is limited by the frequency of the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering" id="ref-for-update-the-rendering④">update the
-rendering</a> steps. This means, a 25fps video playing in a browser that paints at 60Hz would fire
+presented. When the video rate is greater than the browser rate, the
+<code class="idl"><a data-link-type="idl" href="#callbackdef-videoframerequestcallback" id="ref-for-callbackdef-videoframerequestcallback⑨">callbacks</a></code>' rate is limited by the frequency of the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering" id="ref-for-update-the-rendering④">update the rendering</a> steps. This means, a 25fps video playing in a browser that paints at 60Hz would fire
 callbacks at 25Hz; a 120fps video in that same 60Hz browser would fire callbacks at 60Hz.</p>
     <p>To <dfn class="dfn-paneled" data-dfn-type="dfn" data-noexport id="run-the-video-frame-request-callbacks">run the video frame request callbacks</dfn> for a <code class="idl"><a data-link-type="idl" href="https://html.spec.whatwg.org/multipage/media.html#htmlvideoelement" id="ref-for-htmlvideoelement⑥">HTMLVideoElement</a></code> <var>video</var> with a timestamp <var>now</var>, run the following steps:</p>
     <ol>
@@ -1021,21 +1003,28 @@ callbacks at 25Hz; a 120fps video in that same 60Hz browser would fire callbacks
         <p><a data-link-type="dfn" href="https://webidl.spec.whatwg.org/#invoke-a-callback-function" id="ref-for-invoke-a-callback-function">Invoke</a> <var>entry</var> with « <var>now</var>, <var>metadata</var> » and "<code>report</code>".</p>
       </ol>
     </ol>
-    <p class="note" role="note"><span class="marker">Note:</span> There are <strong>no strict timing guarantees</strong> when it comes to how soon <code class="idl"><a data-link-type="idl" href="#callbackdef-videoframerequestcallback" id="ref-for-callbackdef-videoframerequestcallback①⓪">callbacks</a></code> are run after a new video frame has been presented.
+    <p class="note" role="note"><span class="marker">Note:</span> There are <strong>no strict timing guarantees</strong> when it comes to how soon
+<code class="idl"><a data-link-type="idl" href="#callbackdef-videoframerequestcallback" id="ref-for-callbackdef-videoframerequestcallback①⓪">callbacks</a></code> are run after a new video frame has been presented.
 Consider the following scenario: a new frame is presented on the compositor thread, just as the user
 agent aborts the <a data-link-type="dfn" href="#run-the-video-frame-request-callbacks" id="ref-for-run-the-video-frame-request-callbacks②">algorithm</a> above, when it confirms that
-there are no new frames. We therefore won’t run the <code class="idl"><a data-link-type="idl" href="#callbackdef-videoframerequestcallback" id="ref-for-callbackdef-videoframerequestcallback①①">callbacks</a></code> in the <em>current</em> <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering" id="ref-for-update-the-rendering⑤">rendering steps</a>, and have to wait until the <em>next</em> <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering" id="ref-for-update-the-rendering⑥">rendering steps</a>, one v-sync later. In that case, visual changes to a web page made from
+there are no new frames. We therefore won’t run the <code class="idl"><a data-link-type="idl" href="#callbackdef-videoframerequestcallback" id="ref-for-callbackdef-videoframerequestcallback①①">callbacks</a></code> in the
+<em>current</em> <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering" id="ref-for-update-the-rendering⑤">rendering steps</a>, and have to wait until the <em>next</em> <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering" id="ref-for-update-the-rendering⑥">rendering steps</a>, one v-sync later. In that case, visual changes to a web page made from
 within the delayed <code class="idl"><a data-link-type="idl" href="#callbackdef-videoframerequestcallback" id="ref-for-callbackdef-videoframerequestcallback①②">callbacks</a></code> will appear on-screen one v-sync after the
-video frame does.<br> <br> Offering stricter guarantees would likely force implementers to add cross-thread synchronization, which might be detrimental to video playback performance.</p>
+video frame does.<br>
+<br>
+Offering stricter guarantees would likely force implementers to add cross-thread synchronization, which might be detrimental to video playback performance.</p>
    </div>
    <h2 class="heading settled" data-level="5" id="security-and-privacy"><span class="secno">5. </span><span class="content">Security and Privacy Considerations</span><a class="self-link" href="#security-and-privacy"></a></h2>
    <p>This specification does not expose any new privacy-sensitive information. However, the location
 correlation opportunities outlined in the Privacy and Security section of <a data-link-type="biblio" href="#biblio-webrtc-stats" title="Identifiers for WebRTC&apos;s Statistics API">[webrtc-stats]</a> also hold
 true for this spec: <code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-capturetime" id="ref-for-dom-videoframecallbackmetadata-capturetime①">captureTime</a></code>, <code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-receivetime" id="ref-for-dom-videoframecallbackmetadata-receivetime①">receiveTime</a></code>, and <code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-rtptimestamp" id="ref-for-dom-videoframecallbackmetadata-rtptimestamp①">rtpTimestamp</a></code> expose network-layer
-information which can be correlated to location information. E.g., reusing the same example, <code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-capturetime" id="ref-for-dom-videoframecallbackmetadata-capturetime②">captureTime</a></code> and <code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-receivetime" id="ref-for-dom-videoframecallbackmetadata-receivetime②">receiveTime</a></code> can be used to estimate network end-to-end travel time, which can
+information which can be correlated to location information. E.g., reusing the same example,
+<code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-capturetime" id="ref-for-dom-videoframecallbackmetadata-capturetime②">captureTime</a></code> and <code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-receivetime" id="ref-for-dom-videoframecallbackmetadata-receivetime②">receiveTime</a></code> can be used to estimate network end-to-end travel time, which can
 give indication as to how far the peers are located, and can give some location information about a peer
-if the location of the other peer is known. Since this information is already available via the <a data-link-type="biblio" href="#biblio-webrtc-stats" title="Identifiers for WebRTC&apos;s Statistics API">RTCStats</a>, this specification doesn’t introduce any novel privacy considerations.</p>
-   <p>This specification might introduce some new GPU fingerprinting opportunities. <code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-processingduration" id="ref-for-dom-videoframecallbackmetadata-processingduration①">processingDuration</a></code> exposes some under-the-hood performance information about the video pipeline, which is otherwise
+if the location of the other peer is known. Since this information is already available via the
+<a data-link-type="biblio" href="#biblio-webrtc-stats" title="Identifiers for WebRTC&apos;s Statistics API">RTCStats</a>, this specification doesn’t introduce any novel privacy considerations.</p>
+   <p>This specification might introduce some new GPU fingerprinting opportunities. <code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-processingduration" id="ref-for-dom-videoframecallbackmetadata-processingduration①">processingDuration</a></code>
+exposes some under-the-hood performance information about the video pipeline, which is otherwise
 inaccessible to web developers. Using this information, one could correlate the performance of various
 codecs and video sizes to a known GPU’s profile. We therefore propose a resolution of 100μs, which is
 still useful for automated quality analysis, but doesn’t offer any new sources of high resolution
@@ -1043,53 +1032,61 @@ information. Still, despite a coarse clock, one could exploit the significant pe
 between hardware and software decoders to infer information about a GPU’s features. For example, this
 would make it easier to fingerprint the newest GPUs, which have hardware decoders for the latest
 codecs, which don’t yet have widespread hardware decoding support. However, rather than measuring the
-profiles themselves, one could directly get equivalent information from getting the <code class="idl"><a data-link-type="idl" href="https://w3c.github.io/media-capabilities#dictdef-mediacapabilitiesinfo" id="ref-for-dictdef-mediacapabilitiesinfo">MediaCapabilitiesInfo</a></code>.</p>
-   <p>This specification also introduces some new timing information. <code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-presentationtime" id="ref-for-dom-videoframecallbackmetadata-presentationtime①">presentationTime</a></code> and <code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-expecteddisplaytime" id="ref-for-dom-videoframecallbackmetadata-expecteddisplaytime②">expectedDisplayTime</a></code> expose compositor timing information; <code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-capturetime" id="ref-for-dom-videoframecallbackmetadata-capturetime③">captureTime</a></code> and <code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-receivetime" id="ref-for-dom-videoframecallbackmetadata-receivetime③">receiveTime</a></code> expose network timing information. The <a data-link-type="dfn" href="https://w3c.github.io/hr-time/#clock-resolution" id="ref-for-clock-resolution">clock resolution</a> of these fields should
+profiles themselves, one could directly get equivalent information from getting the
+<code class="idl"><a data-link-type="idl" href="https://w3c.github.io/media-capabilities#dictdef-mediacapabilitiesinfo" id="ref-for-dictdef-mediacapabilitiesinfo">MediaCapabilitiesInfo</a></code>.</p>
+   <p>This specification also introduces some new timing information. <code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-presentationtime" id="ref-for-dom-videoframecallbackmetadata-presentationtime①">presentationTime</a></code> and
+<code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-expecteddisplaytime" id="ref-for-dom-videoframecallbackmetadata-expecteddisplaytime②">expectedDisplayTime</a></code> expose compositor timing information; <code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-capturetime" id="ref-for-dom-videoframecallbackmetadata-capturetime③">captureTime</a></code> and
+<code class="idl"><a data-link-type="idl" href="#dom-videoframecallbackmetadata-receivetime" id="ref-for-dom-videoframecallbackmetadata-receivetime③">receiveTime</a></code> expose network timing information. The <a data-link-type="dfn" href="https://w3c.github.io/hr-time/#clock-resolution" id="ref-for-clock-resolution">clock resolution</a> of these fields should
 therefore be coarse enough not to facilitate timing attacks.</p>
    <h2 class="heading settled" data-level="6" id="examples"><span class="secno">6. </span><span class="content">Examples</span><a class="self-link" href="#examples"></a></h2>
    <h3 class="heading settled" data-level="6.1" id="example-drawing"><span class="secno">6.1. </span><span class="content">Drawing frames at the video rate</span><a class="self-link" href="#example-drawing"></a></h3>
    <p><em>This section is non-normative</em></p>
    <p>Drawing video frames onto a <code class="idl"><a data-link-type="idl" href="https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#canvas" id="ref-for-canvas①">canvas</a></code> at the video rate (instead of the browser’s animation rate)
-can be done by using <code class="idl"><a data-link-type="idl" href="#dom-htmlvideoelement-requestvideoframecallback" id="ref-for-dom-htmlvideoelement-requestvideoframecallback②">video.requestVideoFrameCallback()</a></code> instead of <code class="idl"><a data-link-type="idl" href="https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#animationframeprovider" id="ref-for-animationframeprovider①">window.requestAnimationFrame()</a></code>.</p>
-<pre class="example highlight" id="example-0c9aa274"><a class="self-link" href="#example-0c9aa274"></a><c- o>&lt;</c->body<c- o>></c->
-  <c- o>&lt;</c->video controls<c- o>>&lt;</c->/video>
-  <c- o>&lt;</c->canvas width<c- o>=</c-><c- u>"640"</c-> height<c- o>=</c-><c- u>"360"</c-><c- o>>&lt;</c->/canvas>
-  <c- o>&lt;</c->span id<c- o>=</c-><c- u>"fps_text"</c-><c- o>/></c->
-<c- o>&lt;</c->/body>
+can be done by using <code class="idl"><a data-link-type="idl" href="#dom-htmlvideoelement-requestvideoframecallback" id="ref-for-dom-htmlvideoelement-requestvideoframecallback②">video.requestVideoFrameCallback()</a></code> instead of
+<code class="idl"><a data-link-type="idl" href="https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#animationframeprovider" id="ref-for-animationframeprovider①">window.requestAnimationFrame()</a></code>.</p>
+<pre class="example highlight" data-language="javascript" id="example-582f275c"><a class="self-link" href="#example-582f275c"></a>&lt;body>
+  &lt;video controls>&lt;/video>
+  &lt;canvas width="640" height="360">&lt;/canvas>
+  &lt;span id="fps_text">&lt;/span>
+&lt;/body>
 
-<c- o>&lt;</c->script<c- o>></c->
-  <c- a>function</c-> startDrawing<c- p>()</c-> <c- p>{</c->
-    <c- a>var</c-> video <c- o>=</c-> document<c- p>.</c->querySelector<c- p>(</c-><c- t>'video'</c-><c- p>);</c->
-    <c- a>var</c-> canvas <c- o>=</c-> document<c- p>.</c->querySelector<c- p>(</c-><c- t>'canvas'</c-><c- p>);</c->
-    <c- a>var</c-> ctx <c- o>=</c-> canvas<c- p>.</c->getContext<c- p>(</c-><c- t>'2d'</c-><c- p>);</c->
+&lt;script>
+  function startDrawing() {
+    var video = document.querySelector('video');
+    var canvas = document.querySelector('canvas');
+    var ctx = canvas.getContext('2d');
 
-    <c- a>var</c-> paint_count <c- o>=</c-> <c- mf>0</c-><c- p>;</c->
-    <c- a>var</c-> start_time <c- o>=</c-> <c- mf>0.0</c-><c- p>;</c->
+    var interval_count = 0;
+    var start_time;
 
-    <c- a>var</c-> updateCanvas <c- o>=</c-> <c- a>function</c-><c- p>(</c->now<c- p>)</c-> <c- p>{</c->
-      <c- k>if</c-><c- p>(</c->start_time <c- o>==</c-> <c- mf>0.0</c-><c- p>)</c->
-        start_time <c- o>=</c-> now<c- p>;</c->
+    var updateCanvas = function(now) {
+      if (start_time === undefined)
+        start_time = now;
+      else
+        ++interval_count;
 
-      ctx<c- p>.</c->drawImage<c- p>(</c->video<c- p>,</c-> <c- mf>0</c-><c- p>,</c-> <c- mf>0</c-><c- p>,</c-> canvas<c- p>.</c->width<c- p>,</c-> canvas<c- p>.</c->height<c- p>);</c->
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-      <c- a>var</c-> elapsed <c- o>=</c-> <c- p>(</c->now <c- o>-</c-> start_time<c- p>)</c-> <c- o>/</c-> <c- mf>1000.0</c-><c- p>;</c->
-      <c- a>var</c-> fps <c- o>=</c-> <c- p>(</c-><c- o>++</c->paint_count <c- o>/</c-> elapsed<c- p>).</c->toFixed<c- p>(</c-><c- mf>3</c-><c- p>);</c->
-      document<c- p>.</c->querySelector<c- p>(</c-><c- t>'#fps_text'</c-><c- p>).</c->innerText <c- o>=</c-> <c- t>'video fps: '</c-> <c- o>+</c-> fps<c- p>;</c->
+      var elapsed = (now - start_time) / 1000.0;
+      if (elapsed > 0) {
+        var fps = (interval_count / elapsed).toFixed(3);
+        document.querySelector('#fps_text').innerText = 'video fps: ' + fps;
+      }
 
-      video<c- p>.</c->requestVideoFrameCallback<c- p>(</c->updateCanvas<c- p>);</c->
-    <c- p>}</c->
+      video.requestVideoFrameCallback(updateCanvas);
+    }
 
-    video<c- p>.</c->requestVideoFrameCallback<c- p>(</c->updateCanvas<c- p>);</c->
+    video.requestVideoFrameCallback(updateCanvas);
 
-    video<c- p>.</c->src <c- o>=</c-> <c- u>"http://example.com/foo.webm"</c->
-    video<c- p>.</c->play<c- p>()</c->
-  <c- p>}</c->
-<c- o>&lt;</c->/script>
+    video.src = "http://example.com/foo.webm"
+    video.play()
+  }
+&lt;/script>
 </pre>
   </main>
   <div data-fill-with="conformance">
-   <h2 class="no-ref no-num heading settled" id="w3c-conformance"><span class="content">Conformance</span><a class="self-link" href="#w3c-conformance"></a></h2>
-   <h3 class="no-ref no-num heading settled" id="w3c-conventions"><span class="content">Document conventions</span><a class="self-link" href="#w3c-conventions"></a></h3>
+   <h2 class="heading no-num no-ref settled" id="w3c-conformance"><span class="content">Conformance</span><a class="self-link" href="#w3c-conformance"></a></h2>
+   <h3 class="heading no-num no-ref settled" id="w3c-conventions"><span class="content">Document conventions</span><a class="self-link" href="#w3c-conventions"></a></h3>
    <p>Conformance requirements are expressed
     with a combination of descriptive assertions
     and RFC 2119 terminology.
@@ -1097,26 +1094,36 @@ can be done by using <code class="idl"><a data-link-type="idl" href="#dom-htmlvi
     in the normative parts of this document
     are to be interpreted as described in RFC 2119.
     However, for readability,
-    these words do not appear in all uppercase letters in this specification. </p>
+    these words do not appear in all uppercase letters in this specification.
+
+    </p>
    <p>All of the text of this specification is normative
-    except sections explicitly marked as non-normative, examples, and notes. <a data-link-type="biblio" href="#biblio-rfc2119" title="Key words for use in RFCs to Indicate Requirement Levels">[RFC2119]</a> </p>
+    except sections explicitly marked as non-normative, examples, and notes. <a data-link-type="biblio" href="#biblio-rfc2119" title="Key words for use in RFCs to Indicate Requirement Levels">[RFC2119]</a>
+
+    </p>
    <p>Examples in this specification are introduced with the words “for example”
     or are set apart from the normative text
     with <code>class="example"</code>,
-    like this: </p>
+    like this:
+
+    </p>
    <div class="example" id="w3c-example">
-    <a class="self-link" href="#w3c-example"></a> 
-    <p>This is an example of an informative example. </p>
+    <a class="self-link" href="#w3c-example"></a>
+        
+    <p>This is an example of an informative example.
+    </p>
    </div>
    <p>Informative notes begin with the word “Note”
     and are set apart from the normative text
     with <code>class="note"</code>,
-    like this: </p>
+    like this:
+
+    </p>
    <p class="note" role="note">Note, this is an informative note.</p>
   </div>
   <script src="https://www.w3.org/scripts/TR/2021/fixup.js"></script>
-  <h2 class="no-num no-ref heading settled" id="index"><span class="content">Index</span><a class="self-link" href="#index"></a></h2>
-  <h3 class="no-num no-ref heading settled" id="index-defined-here"><span class="content">Terms defined by this specification</span><a class="self-link" href="#index-defined-here"></a></h3>
+  <h2 class="heading no-num no-ref settled" id="index"><span class="content">Index</span><a class="self-link" href="#index"></a></h2>
+  <h3 class="heading no-num no-ref settled" id="index-defined-here"><span class="content">Terms defined by this specification</span><a class="self-link" href="#index-defined-here"></a></h3>
   <ul class="index">
    <li><a href="#associated-video-element">associated video element</a><span>, in § 4.2</span>
    <li><a href="#canceled">canceled</a><span>, in § 3</span>
@@ -1140,12 +1147,12 @@ can be done by using <code class="idl"><a data-link-type="idl" href="#dom-htmlvi
    <li><a href="#video-frame-request-callback-identifier">video frame request callback identifier</a><span>, in § 4.1</span>
    <li><a href="#dom-videoframecallbackmetadata-width">width</a><span>, in § 2.2</span>
   </ul>
-  <h3 class="no-num no-ref heading settled" id="index-defined-elsewhere"><span class="content">Terms defined by reference</span><a class="self-link" href="#index-defined-elsewhere"></a></h3>
+  <h3 class="heading no-num no-ref settled" id="index-defined-elsewhere"><span class="content">Terms defined by reference</span><a class="self-link" href="#index-defined-elsewhere"></a></h3>
   <ul class="index">
    <li>
-    <a data-link-type="biblio">[CSS-VALUES-3]</a> defines the following terms:
+    <a data-link-type="biblio">[CSS-VALUES-4]</a> defines the following terms:
     <ul>
-     <li><span class="dfn-paneled" id="fca22e30">css pixels</span>
+     <li><span class="dfn-paneled" id="fca22e30">CSS pixels</span>
     </ul>
    <li>
     <a data-link-type="biblio">[DOM]</a> defines the following terms:
@@ -1156,7 +1163,7 @@ can be done by using <code class="idl"><a data-link-type="idl" href="#dom-htmlvi
    <li>
     <a data-link-type="biblio">[HR-TIME-3]</a> defines the following terms:
     <ul>
-     <li><span class="dfn-paneled" id="0e9f636b">DOMHighResTimeStamp</span>
+     <li><span class="dfn-paneled" id="00c8c5e6">DOMHighResTimeStamp</span>
     </ul>
    <li>
     <a data-link-type="biblio">[HR-TIMING]</a> defines the following terms:
@@ -1196,11 +1203,11 @@ can be done by using <code class="idl"><a data-link-type="idl" href="#dom-htmlvi
      <li><span class="dfn-paneled" id="e97a9688">unsigned long</span>
     </ul>
   </ul>
-  <h2 class="no-num no-ref heading settled" id="references"><span class="content">References</span><a class="self-link" href="#references"></a></h2>
-  <h3 class="no-num no-ref heading settled" id="normative"><span class="content">Normative References</span><a class="self-link" href="#normative"></a></h3>
+  <h2 class="heading no-num no-ref settled" id="references"><span class="content">References</span><a class="self-link" href="#references"></a></h2>
+  <h3 class="heading no-num no-ref settled" id="normative"><span class="content">Normative References</span><a class="self-link" href="#normative"></a></h3>
   <dl>
-   <dt id="biblio-css-values-3">[CSS-VALUES-3]
-   <dd>Tab Atkins Jr.; Elika Etemad. <a href="https://drafts.csswg.org/css-values-3/"><cite>CSS Values and Units Module Level 3</cite></a>. URL: <a href="https://drafts.csswg.org/css-values-3/">https://drafts.csswg.org/css-values-3/</a>
+   <dt id="biblio-css-values-4">[CSS-VALUES-4]
+   <dd>Tab Atkins Jr.; Elika Etemad. <a href="https://drafts.csswg.org/css-values-4/"><cite>CSS Values and Units Module Level 4</cite></a>. URL: <a href="https://drafts.csswg.org/css-values-4/">https://drafts.csswg.org/css-values-4/</a>
    <dt id="biblio-dom">[DOM]
    <dd>Anne van Kesteren. <a href="https://dom.spec.whatwg.org/"><cite>DOM Standard</cite></a>. Living Standard. URL: <a href="https://dom.spec.whatwg.org/">https://dom.spec.whatwg.org/</a>
    <dt id="biblio-hr-time-3">[HR-TIME-3]
@@ -1210,47 +1217,46 @@ can be done by using <code class="idl"><a data-link-type="idl" href="#dom-htmlvi
    <dt id="biblio-infra">[INFRA]
    <dd>Anne van Kesteren; Domenic Denicola. <a href="https://infra.spec.whatwg.org/"><cite>Infra Standard</cite></a>. Living Standard. URL: <a href="https://infra.spec.whatwg.org/">https://infra.spec.whatwg.org/</a>
    <dt id="biblio-media-capabilities">[MEDIA-CAPABILITIES]
-   <dd>Jean-Yves Avenard. <a href="https://w3c.github.io/media-capabilities/"><cite>Media Capabilities</cite></a>. URL: <a href="https://w3c.github.io/media-capabilities/">https://w3c.github.io/media-capabilities/</a>
+   <dd>Jean-Yves Avenard; Mark Foltz. <a href="https://w3c.github.io/media-capabilities/"><cite>Media Capabilities</cite></a>. URL: <a href="https://w3c.github.io/media-capabilities/">https://w3c.github.io/media-capabilities/</a>
    <dt id="biblio-rfc2119">[RFC2119]
    <dd>S. Bradner. <a href="https://datatracker.ietf.org/doc/html/rfc2119"><cite>Key words for use in RFCs to Indicate Requirement Levels</cite></a>. March 1997. Best Current Practice. URL: <a href="https://datatracker.ietf.org/doc/html/rfc2119">https://datatracker.ietf.org/doc/html/rfc2119</a>
    <dt id="biblio-webidl">[WEBIDL]
    <dd>Edgar Chen; Timothy Gu. <a href="https://webidl.spec.whatwg.org/"><cite>Web IDL Standard</cite></a>. Living Standard. URL: <a href="https://webidl.spec.whatwg.org/">https://webidl.spec.whatwg.org/</a>
   </dl>
-  <h3 class="no-num no-ref heading settled" id="informative"><span class="content">Informative References</span><a class="self-link" href="#informative"></a></h3>
+  <h3 class="heading no-num no-ref settled" id="informative"><span class="content">Non-Normative References</span><a class="self-link" href="#informative"></a></h3>
   <dl>
    <dt id="biblio-webrtc-stats">[WEBRTC-STATS]
-   <dd>Harald Alvestrand; Varun Singh; Henrik Boström. <a href="https://w3c.github.io/webrtc-stats/"><cite>Identifiers for WebRTC's Statistics API</cite></a>. URL: <a href="https://w3c.github.io/webrtc-stats/">https://w3c.github.io/webrtc-stats/</a>
+   <dd>Varun Singh; Henrik Boström. <a href="https://w3c.github.io/webrtc-stats/"><cite>Identifiers for WebRTC's Statistics API</cite></a>. URL: <a href="https://w3c.github.io/webrtc-stats/">https://w3c.github.io/webrtc-stats/</a>
   </dl>
-  <h2 class="no-num no-ref heading settled" id="idl-index"><span class="content">IDL Index</span><a class="self-link" href="#idl-index"></a></h2>
-<pre class="idl highlight def"><c- b>dictionary</c-> <a href="#dictdef-videoframecallbackmetadata"><code><c- g>VideoFrameCallbackMetadata</c-></code></a> {
-  <c- b>required</c-> <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#dom-domhighrestimestamp"><c- n>DOMHighResTimeStamp</c-></a> <a class="idl-code" data-link-type="dict-member" data-type="DOMHighResTimeStamp" href="#dom-videoframecallbackmetadata-presentationtime"><c- g>presentationTime</c-></a>;
-  <c- b>required</c-> <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#dom-domhighrestimestamp"><c- n>DOMHighResTimeStamp</c-></a> <a class="idl-code" data-link-type="dict-member" data-type="DOMHighResTimeStamp" href="#dom-videoframecallbackmetadata-expecteddisplaytime"><c- g>expectedDisplayTime</c-></a>;
+  <h2 class="heading no-num no-ref settled" id="idl-index"><span class="content">IDL Index</span><a class="self-link" href="#idl-index"></a></h2>
+<pre class="def highlight idl" data-language="webidl">dictionary <a href="#dictdef-videoframecallbackmetadata"><code>VideoFrameCallbackMetadata</code></a> {
+  required <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#typedefdef-domhighrestimestamp">DOMHighResTimeStamp</a> <a class="idl-code" data-link-type="dict-member" href="#dom-videoframecallbackmetadata-presentationtime">presentationTime</a>;
+  required <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#typedefdef-domhighrestimestamp">DOMHighResTimeStamp</a> <a class="idl-code" data-link-type="dict-member" href="#dom-videoframecallbackmetadata-expecteddisplaytime">expectedDisplayTime</a>;
 
-  <c- b>required</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long"><c- b>unsigned</c-> <c- b>long</c-></a> <a class="idl-code" data-link-type="dict-member" data-type="unsigned long" href="#dom-videoframecallbackmetadata-width"><c- g>width</c-></a>;
-  <c- b>required</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long"><c- b>unsigned</c-> <c- b>long</c-></a> <a class="idl-code" data-link-type="dict-member" data-type="unsigned long" href="#dom-videoframecallbackmetadata-height"><c- g>height</c-></a>;
-  <c- b>required</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-double"><c- b>double</c-></a> <a class="idl-code" data-link-type="dict-member" data-type="double" href="#dom-videoframecallbackmetadata-mediatime"><c- g>mediaTime</c-></a>;
+  required <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long">unsigned long</a> <a class="idl-code" data-link-type="dict-member" href="#dom-videoframecallbackmetadata-width">width</a>;
+  required <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long">unsigned long</a> <a class="idl-code" data-link-type="dict-member" href="#dom-videoframecallbackmetadata-height">height</a>;
+  required <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-double">double</a> <a class="idl-code" data-link-type="dict-member" href="#dom-videoframecallbackmetadata-mediatime">mediaTime</a>;
 
-  <c- b>required</c-> <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long"><c- b>unsigned</c-> <c- b>long</c-></a> <a class="idl-code" data-link-type="dict-member" data-type="unsigned long" href="#dom-videoframecallbackmetadata-presentedframes"><c- g>presentedFrames</c-></a>;
-  <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-double"><c- b>double</c-></a> <a class="idl-code" data-link-type="dict-member" data-type="double" href="#dom-videoframecallbackmetadata-processingduration"><c- g>processingDuration</c-></a>;
+  required <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long">unsigned long</a> <a class="idl-code" data-link-type="dict-member" href="#dom-videoframecallbackmetadata-presentedframes">presentedFrames</a>;
+  <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-double">double</a> <a class="idl-code" data-link-type="dict-member" href="#dom-videoframecallbackmetadata-processingduration">processingDuration</a>;
 
-  <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#dom-domhighrestimestamp"><c- n>DOMHighResTimeStamp</c-></a> <a class="idl-code" data-link-type="dict-member" data-type="DOMHighResTimeStamp" href="#dom-videoframecallbackmetadata-capturetime"><c- g>captureTime</c-></a>;
-  <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#dom-domhighrestimestamp"><c- n>DOMHighResTimeStamp</c-></a> <a class="idl-code" data-link-type="dict-member" data-type="DOMHighResTimeStamp" href="#dom-videoframecallbackmetadata-receivetime"><c- g>receiveTime</c-></a>;
-  <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long"><c- b>unsigned</c-> <c- b>long</c-></a> <a class="idl-code" data-link-type="dict-member" data-type="unsigned long" href="#dom-videoframecallbackmetadata-rtptimestamp"><c- g>rtpTimestamp</c-></a>;
+  <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#typedefdef-domhighrestimestamp">DOMHighResTimeStamp</a> <a class="idl-code" data-link-type="dict-member" href="#dom-videoframecallbackmetadata-capturetime">captureTime</a>;
+  <a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#typedefdef-domhighrestimestamp">DOMHighResTimeStamp</a> <a class="idl-code" data-link-type="dict-member" href="#dom-videoframecallbackmetadata-receivetime">receiveTime</a>;
+  <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long">unsigned long</a> <a class="idl-code" data-link-type="dict-member" href="#dom-videoframecallbackmetadata-rtptimestamp">rtpTimestamp</a>;
 };
 
-<c- b>callback</c-> <a href="#callbackdef-videoframerequestcallback"><code><c- g>VideoFrameRequestCallback</c-></code></a> = <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-undefined"><c- b>undefined</c-></a>(<a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#dom-domhighrestimestamp"><c- n>DOMHighResTimeStamp</c-></a> <a href="#dom-videoframerequestcallback-now"><code><c- g>now</c-></code></a>, <a data-link-type="idl-name" href="#dictdef-videoframecallbackmetadata"><c- n>VideoFrameCallbackMetadata</c-></a> <a href="#dom-videoframerequestcallback-metadata"><code><c- g>metadata</c-></code></a>);
+callback <a href="#callbackdef-videoframerequestcallback"><code>VideoFrameRequestCallback</code></a> = <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-undefined">undefined</a>(<a data-link-type="idl-name" href="https://w3c.github.io/hr-time/#typedefdef-domhighrestimestamp">DOMHighResTimeStamp</a> <a href="#dom-videoframerequestcallback-now"><code>now</code></a>, <a data-link-type="idl-name" href="#dictdef-videoframecallbackmetadata">VideoFrameCallbackMetadata</a> <a href="#dom-videoframerequestcallback-metadata"><code>metadata</code></a>);
 
-<c- b>partial</c-> <c- b>interface</c-> <a class="idl-code" data-link-type="interface" href="https://html.spec.whatwg.org/multipage/media.html#htmlvideoelement"><c- g>HTMLVideoElement</c-></a> {
-    <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long"><c- b>unsigned</c-> <c- b>long</c-></a> <a class="idl-code" data-link-type="method" href="#dom-htmlvideoelement-requestvideoframecallback"><c- g>requestVideoFrameCallback</c-></a>(<a data-link-type="idl-name" href="#callbackdef-videoframerequestcallback"><c- n>VideoFrameRequestCallback</c-></a> <a href="#dom-htmlvideoelement-requestvideoframecallback-callback-callback"><code><c- g>callback</c-></code></a>);
-    <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-undefined"><c- b>undefined</c-></a> <a class="idl-code" data-link-type="method" href="#dom-htmlvideoelement-cancelvideoframecallback"><c- g>cancelVideoFrameCallback</c-></a>(<a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long"><c- b>unsigned</c-> <c- b>long</c-></a> <a href="#dom-htmlvideoelement-cancelvideoframecallback-handle-handle"><code><c- g>handle</c-></code></a>);
+partial interface <a class="idl-code" data-link-type="interface" href="https://html.spec.whatwg.org/multipage/media.html#htmlvideoelement">HTMLVideoElement</a> {
+    <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long">unsigned long</a> <a class="idl-code" data-link-type="method" href="#dom-htmlvideoelement-requestvideoframecallback">requestVideoFrameCallback</a>(<a data-link-type="idl-name" href="#callbackdef-videoframerequestcallback">VideoFrameRequestCallback</a> <a href="#dom-htmlvideoelement-requestvideoframecallback-callback-callback"><code>callback</code></a>);
+    <a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-undefined">undefined</a> <a class="idl-code" data-link-type="method" href="#dom-htmlvideoelement-cancelvideoframecallback">cancelVideoFrameCallback</a>(<a class="idl-code" data-link-type="interface" href="https://webidl.spec.whatwg.org/#idl-unsigned-long">unsigned long</a> <a href="#dom-htmlvideoelement-cancelvideoframecallback-handle-handle"><code>handle</code></a>);
 };
 
 </pre>
-  <h2 class="no-num no-ref heading settled" id="issues-index"><span class="content">Issues Index</span><a class="self-link" href="#issues-index"></a></h2>
+  <h2 class="heading no-num no-ref settled" id="issues-index"><span class="content">Issues Index</span><a class="self-link" href="#issues-index"></a></h2>
   <div style="counter-reset:issue">
-   <div class="issue"> This spec should eventually be merged into the HTML spec, and we should directly call <a data-link-type="dfn" href="#run-the-video-frame-request-callbacks">run the
-video frame request callbacks</a> from the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering">update the rendering</a> steps. This procedure describes
-where and how to invoke the algorithm in the meantime. <a class="issue-return" href="#issue-9a108000" title="Jump to section">↵</a></div>
+   <div class="issue"> This spec should eventually be merged into the HTML spec, and we should directly call <a data-link-type="dfn" href="#run-the-video-frame-request-callbacks">run the video frame request callbacks</a> from the <a data-link-type="dfn" href="https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering">update the rendering</a> steps. This procedure describes
+where and how to invoke the algorithm in the meantime. <a class="issue-return" href="#issue-f08ac7e5" title="Jump to section">↵</a></div>
   </div>
 <script>/* Boilerplate: script-dom-helper */
 "use strict";
@@ -1452,66 +1458,56 @@ function parseHTML(markup) {
 "use strict";
 {
 let dfnPanelData = {
+"00c8c5e6": {"dfnID":"00c8c5e6","dfnText":"DOMHighResTimeStamp","external":true,"refSections":[{"refs":[{"id":"ref-for-typedefdef-domhighrestimestamp"},{"id":"ref-for-typedefdef-domhighrestimestamp①"},{"id":"ref-for-typedefdef-domhighrestimestamp②"},{"id":"ref-for-typedefdef-domhighrestimestamp③"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-typedefdef-domhighrestimestamp④"},{"id":"ref-for-typedefdef-domhighrestimestamp⑤"},{"id":"ref-for-typedefdef-domhighrestimestamp⑥"},{"id":"ref-for-typedefdef-domhighrestimestamp⑦"}],"title":"2.2. Attributes"},{"refs":[{"id":"ref-for-typedefdef-domhighrestimestamp⑧"}],"title":"3. VideoFrameRequestCallback"}],"url":"https://w3c.github.io/hr-time/#typedefdef-domhighrestimestamp"},
 "0deaf786": {"dfnID":"0deaf786","dfnText":"drawImage()","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-context-2d-drawimage"}],"title":"1. Introduction"}],"url":"https://html.spec.whatwg.org/multipage/canvas.html#dom-context-2d-drawimage"},
-"0e3ba9f8": {"dfnID":"0e3ba9f8","dfnText":"fully active","external":true,"refSections":[{"refs":[{"id":"ref-for-fully-active"},{"id":"ref-for-fully-active\u2460"}],"title":"4.2. Procedures"}],"url":"https://html.spec.whatwg.org/multipage/document-sequences.html#fully-active"},
-"0e9f636b": {"dfnID":"0e9f636b","dfnText":"DOMHighResTimeStamp","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-domhighrestimestamp"},{"id":"ref-for-dom-domhighrestimestamp\u2460"},{"id":"ref-for-dom-domhighrestimestamp\u2461"},{"id":"ref-for-dom-domhighrestimestamp\u2462"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-dom-domhighrestimestamp\u2463"},{"id":"ref-for-dom-domhighrestimestamp\u2464"},{"id":"ref-for-dom-domhighrestimestamp\u2465"},{"id":"ref-for-dom-domhighrestimestamp\u2466"}],"title":"2.2. Attributes"},{"refs":[{"id":"ref-for-dom-domhighrestimestamp\u2467"}],"title":"3. VideoFrameRequestCallback"}],"url":"https://w3c.github.io/hr-time/#dom-domhighrestimestamp"},
+"0e3ba9f8": {"dfnID":"0e3ba9f8","dfnText":"fully active","external":true,"refSections":[{"refs":[{"id":"ref-for-fully-active"},{"id":"ref-for-fully-active①"}],"title":"4.2. Procedures"}],"url":"https://html.spec.whatwg.org/multipage/document-sequences.html#fully-active"},
 "10ce5f6f": {"dfnID":"10ce5f6f","dfnText":"invoke","external":true,"refSections":[{"refs":[{"id":"ref-for-invoke-a-callback-function"}],"title":"4.2. Procedures"}],"url":"https://webidl.spec.whatwg.org/#invoke-a-callback-function"},
 "16d07e10": {"dfnID":"16d07e10","dfnText":"for each","external":true,"refSections":[{"refs":[{"id":"ref-for-list-iterate"}],"title":"4.2. Procedures"}],"url":"https://infra.spec.whatwg.org/#list-iterate"},
-"18b670e4": {"dfnID":"18b670e4","dfnText":"AnimationFrameProvider","external":true,"refSections":[{"refs":[{"id":"ref-for-animationframeprovider"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-animationframeprovider\u2460"}],"title":"6.1. Drawing frames at the video rate"}],"url":"https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#animationframeprovider"},
-"1a09160b": {"dfnID":"1a09160b","dfnText":"videoWidth","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-video-videowidth"},{"id":"ref-for-dom-video-videowidth\u2460"}],"title":"2.2. Attributes"}],"url":"https://html.spec.whatwg.org/multipage/media.html#dom-video-videowidth"},
+"18b670e4": {"dfnID":"18b670e4","dfnText":"AnimationFrameProvider","external":true,"refSections":[{"refs":[{"id":"ref-for-animationframeprovider"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-animationframeprovider①"}],"title":"6.1. Drawing frames at the video rate"}],"url":"https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#animationframeprovider"},
+"1a09160b": {"dfnID":"1a09160b","dfnText":"videoWidth","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-video-videowidth"},{"id":"ref-for-dom-video-videowidth①"}],"title":"2.2. Attributes"}],"url":"https://html.spec.whatwg.org/multipage/media.html#dom-video-videowidth"},
 "385fbb31": {"dfnID":"385fbb31","dfnText":"run the animation frame callbacks","external":true,"refSections":[{"refs":[{"id":"ref-for-run-the-animation-frame-callbacks"}],"title":"4.2. Procedures"}],"url":"https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#run-the-animation-frame-callbacks"},
-"3c0f3699": {"dfnID":"3c0f3699","dfnText":"ownerDocument","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-node-ownerdocument"},{"id":"ref-for-dom-node-ownerdocument\u2460"}],"title":"4.1. Methods"},{"refs":[{"id":"ref-for-dom-node-ownerdocument\u2461"}],"title":"4.2. Procedures"}],"url":"https://dom.spec.whatwg.org/#dom-node-ownerdocument"},
+"3c0f3699": {"dfnID":"3c0f3699","dfnText":"ownerDocument","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-node-ownerdocument"},{"id":"ref-for-dom-node-ownerdocument①"}],"title":"4.1. Methods"},{"refs":[{"id":"ref-for-dom-node-ownerdocument②"}],"title":"4.2. Procedures"}],"url":"https://dom.spec.whatwg.org/#dom-node-ownerdocument"},
 "51ac0330": {"dfnID":"51ac0330","dfnText":"MediaCapabilitiesInfo","external":true,"refSections":[{"refs":[{"id":"ref-for-dictdef-mediacapabilitiesinfo"}],"title":"5. Security and Privacy Considerations"}],"url":"https://w3c.github.io/media-capabilities#dictdef-mediacapabilitiesinfo"},
-"5f90bbfb": {"dfnID":"5f90bbfb","dfnText":"undefined","external":true,"refSections":[{"refs":[{"id":"ref-for-idl-undefined"}],"title":"3. VideoFrameRequestCallback"},{"refs":[{"id":"ref-for-idl-undefined\u2460"}],"title":"4. HTMLVideoElement.requestVideoFrameCallback()"}],"url":"https://webidl.spec.whatwg.org/#idl-undefined"},
-"85394472": {"dfnID":"85394472","dfnText":"Document","external":true,"refSections":[{"refs":[{"id":"ref-for-document"},{"id":"ref-for-document\u2460"},{"id":"ref-for-document\u2461"},{"id":"ref-for-document\u2462"},{"id":"ref-for-document\u2463"}],"title":"4.2. Procedures"}],"url":"https://dom.spec.whatwg.org/#document"},
+"5f90bbfb": {"dfnID":"5f90bbfb","dfnText":"undefined","external":true,"refSections":[{"refs":[{"id":"ref-for-idl-undefined"}],"title":"3. VideoFrameRequestCallback"},{"refs":[{"id":"ref-for-idl-undefined①"}],"title":"4. HTMLVideoElement.requestVideoFrameCallback()"}],"url":"https://webidl.spec.whatwg.org/#idl-undefined"},
+"85394472": {"dfnID":"85394472","dfnText":"Document","external":true,"refSections":[{"refs":[{"id":"ref-for-document"},{"id":"ref-for-document①"},{"id":"ref-for-document②"},{"id":"ref-for-document③"},{"id":"ref-for-document④"}],"title":"4.2. Procedures"}],"url":"https://dom.spec.whatwg.org/#document"},
 "89da795b": {"dfnID":"89da795b","dfnText":"currentTime","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-media-currenttime"}],"title":"2.2. Attributes"}],"url":"https://html.spec.whatwg.org/multipage/media.html#dom-media-currenttime"},
-"8c800cdf": {"dfnID":"8c800cdf","dfnText":"double","external":true,"refSections":[{"refs":[{"id":"ref-for-idl-double"},{"id":"ref-for-idl-double\u2460"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-idl-double\u2461"},{"id":"ref-for-idl-double\u2462"}],"title":"2.2. Attributes"}],"url":"https://webidl.spec.whatwg.org/#idl-double"},
+"8c800cdf": {"dfnID":"8c800cdf","dfnText":"double","external":true,"refSections":[{"refs":[{"id":"ref-for-idl-double"},{"id":"ref-for-idl-double①"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-idl-double②"},{"id":"ref-for-idl-double③"}],"title":"2.2. Attributes"}],"url":"https://webidl.spec.whatwg.org/#idl-double"},
 "a746db9f": {"dfnID":"a746db9f","dfnText":"clock resolution","external":true,"refSections":[{"refs":[{"id":"ref-for-clock-resolution"}],"title":"5. Security and Privacy Considerations"}],"url":"https://w3c.github.io/hr-time/#clock-resolution"},
 "associated-video-element": {"dfnID":"associated-video-element","dfnText":"associated video element","external":false,"refSections":[{"refs":[{"id":"ref-for-associated-video-element"}],"title":"4.2. Procedures"}],"url":"#associated-video-element"},
-"b815f411": {"dfnID":"b815f411","dfnText":"update the rendering","external":true,"refSections":[{"refs":[{"id":"ref-for-update-the-rendering"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-update-the-rendering\u2460"},{"id":"ref-for-update-the-rendering\u2461"},{"id":"ref-for-update-the-rendering\u2462"},{"id":"ref-for-update-the-rendering\u2463"},{"id":"ref-for-update-the-rendering\u2464"},{"id":"ref-for-update-the-rendering\u2465"}],"title":"4.2. Procedures"}],"url":"https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering"},
-"c3bfb8e9": {"dfnID":"c3bfb8e9","dfnText":"canvas","external":true,"refSections":[{"refs":[{"id":"ref-for-canvas"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-canvas\u2460"}],"title":"6.1. Drawing frames at the video rate"}],"url":"https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#canvas"},
-"callbackdef-videoframerequestcallback": {"dfnID":"callbackdef-videoframerequestcallback","dfnText":"VideoFrameRequestCallback","external":false,"refSections":[{"refs":[{"id":"ref-for-callbackdef-videoframerequestcallback"},{"id":"ref-for-callbackdef-videoframerequestcallback\u2460"},{"id":"ref-for-callbackdef-videoframerequestcallback\u2461"},{"id":"ref-for-callbackdef-videoframerequestcallback\u2462"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-callbackdef-videoframerequestcallback\u2463"}],"title":"2.2. Attributes"},{"refs":[{"id":"ref-for-callbackdef-videoframerequestcallback\u2464"}],"title":"3. VideoFrameRequestCallback"},{"refs":[{"id":"ref-for-callbackdef-videoframerequestcallback\u2465"}],"title":"4. HTMLVideoElement.requestVideoFrameCallback()"},{"refs":[{"id":"ref-for-callbackdef-videoframerequestcallback\u2466"},{"id":"ref-for-callbackdef-videoframerequestcallback\u2467"},{"id":"ref-for-callbackdef-videoframerequestcallback\u2468"},{"id":"ref-for-callbackdef-videoframerequestcallback\u2460\u24ea"},{"id":"ref-for-callbackdef-videoframerequestcallback\u2460\u2460"},{"id":"ref-for-callbackdef-videoframerequestcallback\u2460\u2461"}],"title":"4.2. Procedures"}],"url":"#callbackdef-videoframerequestcallback"},
-"canceled": {"dfnID":"canceled","dfnText":"canceled","external":false,"refSections":[{"refs":[{"id":"ref-for-canceled"}],"title":"4.1. Methods"},{"refs":[{"id":"ref-for-canceled\u2460"}],"title":"4.2. Procedures"}],"url":"#canceled"},
-"d0a3e1e6": {"dfnID":"d0a3e1e6","dfnText":"videoHeight","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-video-videoheight"},{"id":"ref-for-dom-video-videoheight\u2460"}],"title":"2.2. Attributes"}],"url":"https://html.spec.whatwg.org/multipage/media.html#dom-video-videoheight"},
-"dictdef-videoframecallbackmetadata": {"dfnID":"dictdef-videoframecallbackmetadata","dfnText":"VideoFrameCallbackMetadata","external":false,"refSections":[{"refs":[{"id":"ref-for-dictdef-videoframecallbackmetadata"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-dictdef-videoframecallbackmetadata\u2460"}],"title":"3. VideoFrameRequestCallback"},{"refs":[{"id":"ref-for-dictdef-videoframecallbackmetadata\u2461"}],"title":"4.2. Procedures"}],"url":"#dictdef-videoframecallbackmetadata"},
+"b815f411": {"dfnID":"b815f411","dfnText":"update the rendering","external":true,"refSections":[{"refs":[{"id":"ref-for-update-the-rendering"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-update-the-rendering①"},{"id":"ref-for-update-the-rendering②"},{"id":"ref-for-update-the-rendering③"},{"id":"ref-for-update-the-rendering④"},{"id":"ref-for-update-the-rendering⑤"},{"id":"ref-for-update-the-rendering⑥"}],"title":"4.2. Procedures"}],"url":"https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering"},
+"c3bfb8e9": {"dfnID":"c3bfb8e9","dfnText":"canvas","external":true,"refSections":[{"refs":[{"id":"ref-for-canvas"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-canvas①"}],"title":"6.1. Drawing frames at the video rate"}],"url":"https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#canvas"},
+"callbackdef-videoframerequestcallback": {"dfnID":"callbackdef-videoframerequestcallback","dfnText":"VideoFrameRequestCallback","external":false,"refSections":[{"refs":[{"id":"ref-for-callbackdef-videoframerequestcallback"},{"id":"ref-for-callbackdef-videoframerequestcallback①"},{"id":"ref-for-callbackdef-videoframerequestcallback②"},{"id":"ref-for-callbackdef-videoframerequestcallback③"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-callbackdef-videoframerequestcallback④"}],"title":"2.2. Attributes"},{"refs":[{"id":"ref-for-callbackdef-videoframerequestcallback⑤"}],"title":"3. VideoFrameRequestCallback"},{"refs":[{"id":"ref-for-callbackdef-videoframerequestcallback⑥"}],"title":"4. HTMLVideoElement.requestVideoFrameCallback()"},{"refs":[{"id":"ref-for-callbackdef-videoframerequestcallback⑦"},{"id":"ref-for-callbackdef-videoframerequestcallback⑧"},{"id":"ref-for-callbackdef-videoframerequestcallback⑨"},{"id":"ref-for-callbackdef-videoframerequestcallback①⓪"},{"id":"ref-for-callbackdef-videoframerequestcallback①①"},{"id":"ref-for-callbackdef-videoframerequestcallback①②"}],"title":"4.2. Procedures"}],"url":"#callbackdef-videoframerequestcallback"},
+"canceled": {"dfnID":"canceled","dfnText":"canceled","external":false,"refSections":[{"refs":[{"id":"ref-for-canceled"}],"title":"4.1. Methods"},{"refs":[{"id":"ref-for-canceled①"}],"title":"4.2. Procedures"}],"url":"#canceled"},
+"d0a3e1e6": {"dfnID":"d0a3e1e6","dfnText":"videoHeight","external":true,"refSections":[{"refs":[{"id":"ref-for-dom-video-videoheight"},{"id":"ref-for-dom-video-videoheight①"}],"title":"2.2. Attributes"}],"url":"https://html.spec.whatwg.org/multipage/media.html#dom-video-videoheight"},
+"dictdef-videoframecallbackmetadata": {"dfnID":"dictdef-videoframecallbackmetadata","dfnText":"VideoFrameCallbackMetadata","external":false,"refSections":[{"refs":[{"id":"ref-for-dictdef-videoframecallbackmetadata"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-dictdef-videoframecallbackmetadata①"}],"title":"3. VideoFrameRequestCallback"},{"refs":[{"id":"ref-for-dictdef-videoframecallbackmetadata②"}],"title":"4.2. Procedures"}],"url":"#dictdef-videoframecallbackmetadata"},
 "dom-htmlvideoelement-cancelvideoframecallback": {"dfnID":"dom-htmlvideoelement-cancelvideoframecallback","dfnText":"cancelVideoFrameCallback(handle)","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlvideoelement-cancelvideoframecallback"}],"title":"4. HTMLVideoElement.requestVideoFrameCallback()"}],"url":"#dom-htmlvideoelement-cancelvideoframecallback"},
 "dom-htmlvideoelement-cancelvideoframecallback-handle-handle": {"dfnID":"dom-htmlvideoelement-cancelvideoframecallback-handle-handle","dfnText":"handle","external":false,"refSections":[],"url":"#dom-htmlvideoelement-cancelvideoframecallback-handle-handle"},
-"dom-htmlvideoelement-requestvideoframecallback": {"dfnID":"dom-htmlvideoelement-requestvideoframecallback","dfnText":"requestVideoFrameCallback(callback)","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlvideoelement-requestvideoframecallback"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-dom-htmlvideoelement-requestvideoframecallback\u2460"}],"title":"4. HTMLVideoElement.requestVideoFrameCallback()"},{"refs":[{"id":"ref-for-dom-htmlvideoelement-requestvideoframecallback\u2461"}],"title":"6.1. Drawing frames at the video rate"}],"url":"#dom-htmlvideoelement-requestvideoframecallback"},
+"dom-htmlvideoelement-requestvideoframecallback": {"dfnID":"dom-htmlvideoelement-requestvideoframecallback","dfnText":"requestVideoFrameCallback(callback)","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-htmlvideoelement-requestvideoframecallback"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-dom-htmlvideoelement-requestvideoframecallback①"}],"title":"4. HTMLVideoElement.requestVideoFrameCallback()"},{"refs":[{"id":"ref-for-dom-htmlvideoelement-requestvideoframecallback②"}],"title":"6.1. Drawing frames at the video rate"}],"url":"#dom-htmlvideoelement-requestvideoframecallback"},
 "dom-htmlvideoelement-requestvideoframecallback-callback-callback": {"dfnID":"dom-htmlvideoelement-requestvideoframecallback-callback-callback","dfnText":"callback","external":false,"refSections":[],"url":"#dom-htmlvideoelement-requestvideoframecallback-callback-callback"},
-"dom-videoframecallbackmetadata-capturetime": {"dfnID":"dom-videoframecallbackmetadata-capturetime","dfnText":"captureTime","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-capturetime"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-capturetime\u2460"},{"id":"ref-for-dom-videoframecallbackmetadata-capturetime\u2461"},{"id":"ref-for-dom-videoframecallbackmetadata-capturetime\u2462"}],"title":"5. Security and Privacy Considerations"}],"url":"#dom-videoframecallbackmetadata-capturetime"},
-"dom-videoframecallbackmetadata-expecteddisplaytime": {"dfnID":"dom-videoframecallbackmetadata-expecteddisplaytime","dfnText":"expectedDisplayTime","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-expecteddisplaytime"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-expecteddisplaytime\u2460"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-expecteddisplaytime\u2461"}],"title":"5. Security and Privacy Considerations"}],"url":"#dom-videoframecallbackmetadata-expecteddisplaytime"},
-"dom-videoframecallbackmetadata-height": {"dfnID":"dom-videoframecallbackmetadata-height","dfnText":"height","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-height"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-height\u2460"},{"id":"ref-for-dom-videoframecallbackmetadata-height\u2461"}],"title":"2.2. Attributes"}],"url":"#dom-videoframecallbackmetadata-height"},
-"dom-videoframecallbackmetadata-mediatime": {"dfnID":"dom-videoframecallbackmetadata-mediatime","dfnText":"mediaTime","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-mediatime"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-mediatime\u2460"}],"title":"2.2. Attributes"}],"url":"#dom-videoframecallbackmetadata-mediatime"},
-"dom-videoframecallbackmetadata-presentationtime": {"dfnID":"dom-videoframecallbackmetadata-presentationtime","dfnText":"presentationTime","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-presentationtime"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-presentationtime\u2460"}],"title":"5. Security and Privacy Considerations"}],"url":"#dom-videoframecallbackmetadata-presentationtime"},
-"dom-videoframecallbackmetadata-presentedframes": {"dfnID":"dom-videoframecallbackmetadata-presentedframes","dfnText":"presentedFrames","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-presentedframes"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-presentedframes\u2460"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-presentedframes\u2461"}],"title":"4.2. Procedures"}],"url":"#dom-videoframecallbackmetadata-presentedframes"},
-"dom-videoframecallbackmetadata-processingduration": {"dfnID":"dom-videoframecallbackmetadata-processingduration","dfnText":"processingDuration","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-processingduration"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-processingduration\u2460"}],"title":"5. Security and Privacy Considerations"}],"url":"#dom-videoframecallbackmetadata-processingduration"},
-"dom-videoframecallbackmetadata-receivetime": {"dfnID":"dom-videoframecallbackmetadata-receivetime","dfnText":"receiveTime","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-receivetime"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-receivetime\u2460"},{"id":"ref-for-dom-videoframecallbackmetadata-receivetime\u2461"},{"id":"ref-for-dom-videoframecallbackmetadata-receivetime\u2462"}],"title":"5. Security and Privacy Considerations"}],"url":"#dom-videoframecallbackmetadata-receivetime"},
-"dom-videoframecallbackmetadata-rtptimestamp": {"dfnID":"dom-videoframecallbackmetadata-rtptimestamp","dfnText":"rtpTimestamp","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-rtptimestamp"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-rtptimestamp\u2460"}],"title":"5. Security and Privacy Considerations"}],"url":"#dom-videoframecallbackmetadata-rtptimestamp"},
-"dom-videoframecallbackmetadata-width": {"dfnID":"dom-videoframecallbackmetadata-width","dfnText":"width","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-width"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-width\u2460"},{"id":"ref-for-dom-videoframecallbackmetadata-width\u2461"}],"title":"2.2. Attributes"}],"url":"#dom-videoframecallbackmetadata-width"},
+"dom-videoframecallbackmetadata-capturetime": {"dfnID":"dom-videoframecallbackmetadata-capturetime","dfnText":"captureTime","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-capturetime"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-capturetime①"},{"id":"ref-for-dom-videoframecallbackmetadata-capturetime②"},{"id":"ref-for-dom-videoframecallbackmetadata-capturetime③"}],"title":"5. Security and Privacy Considerations"}],"url":"#dom-videoframecallbackmetadata-capturetime"},
+"dom-videoframecallbackmetadata-expecteddisplaytime": {"dfnID":"dom-videoframecallbackmetadata-expecteddisplaytime","dfnText":"expectedDisplayTime","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-expecteddisplaytime"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-expecteddisplaytime①"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-expecteddisplaytime②"}],"title":"5. Security and Privacy Considerations"}],"url":"#dom-videoframecallbackmetadata-expecteddisplaytime"},
+"dom-videoframecallbackmetadata-height": {"dfnID":"dom-videoframecallbackmetadata-height","dfnText":"height","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-height"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-height①"},{"id":"ref-for-dom-videoframecallbackmetadata-height②"}],"title":"2.2. Attributes"}],"url":"#dom-videoframecallbackmetadata-height"},
+"dom-videoframecallbackmetadata-mediatime": {"dfnID":"dom-videoframecallbackmetadata-mediatime","dfnText":"mediaTime","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-mediatime"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-mediatime①"}],"title":"2.2. Attributes"}],"url":"#dom-videoframecallbackmetadata-mediatime"},
+"dom-videoframecallbackmetadata-presentationtime": {"dfnID":"dom-videoframecallbackmetadata-presentationtime","dfnText":"presentationTime","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-presentationtime"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-presentationtime①"}],"title":"5. Security and Privacy Considerations"}],"url":"#dom-videoframecallbackmetadata-presentationtime"},
+"dom-videoframecallbackmetadata-presentedframes": {"dfnID":"dom-videoframecallbackmetadata-presentedframes","dfnText":"presentedFrames","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-presentedframes"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-presentedframes①"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-presentedframes②"}],"title":"4.2. Procedures"}],"url":"#dom-videoframecallbackmetadata-presentedframes"},
+"dom-videoframecallbackmetadata-processingduration": {"dfnID":"dom-videoframecallbackmetadata-processingduration","dfnText":"processingDuration","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-processingduration"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-processingduration①"}],"title":"5. Security and Privacy Considerations"}],"url":"#dom-videoframecallbackmetadata-processingduration"},
+"dom-videoframecallbackmetadata-receivetime": {"dfnID":"dom-videoframecallbackmetadata-receivetime","dfnText":"receiveTime","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-receivetime"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-receivetime①"},{"id":"ref-for-dom-videoframecallbackmetadata-receivetime②"},{"id":"ref-for-dom-videoframecallbackmetadata-receivetime③"}],"title":"5. Security and Privacy Considerations"}],"url":"#dom-videoframecallbackmetadata-receivetime"},
+"dom-videoframecallbackmetadata-rtptimestamp": {"dfnID":"dom-videoframecallbackmetadata-rtptimestamp","dfnText":"rtpTimestamp","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-rtptimestamp"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-rtptimestamp①"}],"title":"5. Security and Privacy Considerations"}],"url":"#dom-videoframecallbackmetadata-rtptimestamp"},
+"dom-videoframecallbackmetadata-width": {"dfnID":"dom-videoframecallbackmetadata-width","dfnText":"width","external":false,"refSections":[{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-width"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-dom-videoframecallbackmetadata-width①"},{"id":"ref-for-dom-videoframecallbackmetadata-width②"}],"title":"2.2. Attributes"}],"url":"#dom-videoframecallbackmetadata-width"},
 "dom-videoframerequestcallback-metadata": {"dfnID":"dom-videoframerequestcallback-metadata","dfnText":"metadata","external":false,"refSections":[],"url":"#dom-videoframerequestcallback-metadata"},
 "dom-videoframerequestcallback-now": {"dfnID":"dom-videoframerequestcallback-now","dfnText":"now","external":false,"refSections":[],"url":"#dom-videoframerequestcallback-now"},
-"e97a9688": {"dfnID":"e97a9688","dfnText":"unsigned long","external":true,"refSections":[{"refs":[{"id":"ref-for-idl-unsigned-long"},{"id":"ref-for-idl-unsigned-long\u2460"},{"id":"ref-for-idl-unsigned-long\u2461"},{"id":"ref-for-idl-unsigned-long\u2462"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-idl-unsigned-long\u2463"},{"id":"ref-for-idl-unsigned-long\u2464"},{"id":"ref-for-idl-unsigned-long\u2465"},{"id":"ref-for-idl-unsigned-long\u2466"}],"title":"2.2. Attributes"},{"refs":[{"id":"ref-for-idl-unsigned-long\u2467"},{"id":"ref-for-idl-unsigned-long\u2468"}],"title":"4. HTMLVideoElement.requestVideoFrameCallback()"}],"url":"https://webidl.spec.whatwg.org/#idl-unsigned-long"},
-"f57f330b": {"dfnID":"f57f330b","dfnText":"HTMLVideoElement","external":true,"refSections":[{"refs":[{"id":"ref-for-htmlvideoelement"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-htmlvideoelement\u2460"}],"title":"4. HTMLVideoElement.requestVideoFrameCallback()"},{"refs":[{"id":"ref-for-htmlvideoelement\u2461"},{"id":"ref-for-htmlvideoelement\u2462"},{"id":"ref-for-htmlvideoelement\u2463"}],"title":"4.1. Methods"},{"refs":[{"id":"ref-for-htmlvideoelement\u2464"},{"id":"ref-for-htmlvideoelement\u2465"}],"title":"4.2. Procedures"}],"url":"https://html.spec.whatwg.org/multipage/media.html#htmlvideoelement"},
-"fca22e30": {"dfnID":"fca22e30","dfnText":"css pixels","external":true,"refSections":[{"refs":[{"id":"ref-for-px"}],"title":"2.1. Definitions"}],"url":"https://drafts.csswg.org/css-values/#px"},
-"last-presented-frame-identifier": {"dfnID":"last-presented-frame-identifier","dfnText":"last presented frame identifier","external":false,"refSections":[{"refs":[{"id":"ref-for-last-presented-frame-identifier"},{"id":"ref-for-last-presented-frame-identifier\u2460"}],"title":"4.2. Procedures"}],"url":"#last-presented-frame-identifier"},
-"list-of-video-frame-request-callbacks": {"dfnID":"list-of-video-frame-request-callbacks","dfnText":"list of video frame request callbacks","external":false,"refSections":[{"refs":[{"id":"ref-for-list-of-video-frame-request-callbacks"},{"id":"ref-for-list-of-video-frame-request-callbacks\u2460"},{"id":"ref-for-list-of-video-frame-request-callbacks\u2461"}],"title":"4.1. Methods"},{"refs":[{"id":"ref-for-list-of-video-frame-request-callbacks\u2462"},{"id":"ref-for-list-of-video-frame-request-callbacks\u2463"},{"id":"ref-for-list-of-video-frame-request-callbacks\u2464"}],"title":"4.2. Procedures"}],"url":"#list-of-video-frame-request-callbacks"},
-"media-pixels": {"dfnID":"media-pixels","dfnText":"media pixels","external":false,"refSections":[{"refs":[{"id":"ref-for-media-pixels"},{"id":"ref-for-media-pixels\u2460"},{"id":"ref-for-media-pixels\u2461"}],"title":"2.2. Attributes"}],"url":"#media-pixels"},
-"run-the-video-frame-request-callbacks": {"dfnID":"run-the-video-frame-request-callbacks","dfnText":"run the video frame request callbacks","external":false,"refSections":[{"refs":[{"id":"ref-for-run-the-video-frame-request-callbacks"},{"id":"ref-for-run-the-video-frame-request-callbacks\u2460"},{"id":"ref-for-run-the-video-frame-request-callbacks\u2461"}],"title":"4.2. Procedures"}],"url":"#run-the-video-frame-request-callbacks"},
-"video-frame-request-callback-identifier": {"dfnID":"video-frame-request-callback-identifier","dfnText":"video frame request\ncallback identifier","external":false,"refSections":[{"refs":[{"id":"ref-for-video-frame-request-callback-identifier"},{"id":"ref-for-video-frame-request-callback-identifier\u2460"}],"title":"4.1. Methods"}],"url":"#video-frame-request-callback-identifier"},
+"e97a9688": {"dfnID":"e97a9688","dfnText":"unsigned long","external":true,"refSections":[{"refs":[{"id":"ref-for-idl-unsigned-long"},{"id":"ref-for-idl-unsigned-long①"},{"id":"ref-for-idl-unsigned-long②"},{"id":"ref-for-idl-unsigned-long③"}],"title":"2. VideoFrameCallbackMetadata"},{"refs":[{"id":"ref-for-idl-unsigned-long④"},{"id":"ref-for-idl-unsigned-long⑤"},{"id":"ref-for-idl-unsigned-long⑥"},{"id":"ref-for-idl-unsigned-long⑦"}],"title":"2.2. Attributes"},{"refs":[{"id":"ref-for-idl-unsigned-long⑧"},{"id":"ref-for-idl-unsigned-long⑨"}],"title":"4. HTMLVideoElement.requestVideoFrameCallback()"}],"url":"https://webidl.spec.whatwg.org/#idl-unsigned-long"},
+"f57f330b": {"dfnID":"f57f330b","dfnText":"HTMLVideoElement","external":true,"refSections":[{"refs":[{"id":"ref-for-htmlvideoelement"}],"title":"1. Introduction"},{"refs":[{"id":"ref-for-htmlvideoelement①"}],"title":"4. HTMLVideoElement.requestVideoFrameCallback()"},{"refs":[{"id":"ref-for-htmlvideoelement②"},{"id":"ref-for-htmlvideoelement③"},{"id":"ref-for-htmlvideoelement④"}],"title":"4.1. Methods"},{"refs":[{"id":"ref-for-htmlvideoelement⑤"},{"id":"ref-for-htmlvideoelement⑥"}],"title":"4.2. Procedures"}],"url":"https://html.spec.whatwg.org/multipage/media.html#htmlvideoelement"},
+"fca22e30": {"dfnID":"fca22e30","dfnText":"CSS pixels","external":true,"refSections":[{"refs":[{"id":"ref-for-px"}],"title":"2.1. Definitions"}],"url":"https://drafts.csswg.org/css-values/#px"},
+"last-presented-frame-identifier": {"dfnID":"last-presented-frame-identifier","dfnText":"last presented frame identifier","external":false,"refSections":[{"refs":[{"id":"ref-for-last-presented-frame-identifier"},{"id":"ref-for-last-presented-frame-identifier①"}],"title":"4.2. Procedures"}],"url":"#last-presented-frame-identifier"},
+"list-of-video-frame-request-callbacks": {"dfnID":"list-of-video-frame-request-callbacks","dfnText":"list of video frame request callbacks","external":false,"refSections":[{"refs":[{"id":"ref-for-list-of-video-frame-request-callbacks"},{"id":"ref-for-list-of-video-frame-request-callbacks①"},{"id":"ref-for-list-of-video-frame-request-callbacks②"}],"title":"4.1. Methods"},{"refs":[{"id":"ref-for-list-of-video-frame-request-callbacks③"},{"id":"ref-for-list-of-video-frame-request-callbacks④"},{"id":"ref-for-list-of-video-frame-request-callbacks⑤"}],"title":"4.2. Procedures"}],"url":"#list-of-video-frame-request-callbacks"},
+"media-pixels": {"dfnID":"media-pixels","dfnText":"media pixels","external":false,"refSections":[{"refs":[{"id":"ref-for-media-pixels"},{"id":"ref-for-media-pixels①"},{"id":"ref-for-media-pixels②"}],"title":"2.2. Attributes"}],"url":"#media-pixels"},
+"run-the-video-frame-request-callbacks": {"dfnID":"run-the-video-frame-request-callbacks","dfnText":"run the video frame request callbacks","external":false,"refSections":[{"refs":[{"id":"ref-for-run-the-video-frame-request-callbacks"},{"id":"ref-for-run-the-video-frame-request-callbacks①"},{"id":"ref-for-run-the-video-frame-request-callbacks②"}],"title":"4.2. Procedures"}],"url":"#run-the-video-frame-request-callbacks"},
+"video-frame-request-callback-identifier": {"dfnID":"video-frame-request-callback-identifier","dfnText":"video frame request\ncallback identifier","external":false,"refSections":[{"refs":[{"id":"ref-for-video-frame-request-callback-identifier"},{"id":"ref-for-video-frame-request-callback-identifier①"}],"title":"4.1. Methods"}],"url":"#video-frame-request-callback-identifier"},
 };
 
 document.addEventListener("DOMContentLoaded", ()=>{
     genAllDfnPanels();
-
-    document.body.addEventListener("click", (e) => {
-        // If not handled already, just hide all dfn panels.
-        hideAllDfnPanels();
-    });
-});
-
-window.addEventListener("resize", () => {
-    // Pin any visible dfn panel
-    queryAll(".dfn-panel.on, .dfn-panel.activated").forEach(el=>positionDfnPanel(el));
 });
 
 function genAllDfnPanels() {
@@ -1523,16 +1519,17 @@ function genAllDfnPanels() {
             continue;
         }
         dfn.panelData = panelData;
-        insertDfnPopupAction(dfn);
+        genDfnPanel(dfn, panelData);
     }
 }
 
 function genDfnPanel(dfn, { dfnID, url, dfnText, refSections, external }) {
-    const dfnPanel = mk.aside({
-        class: "dfn-panel on",
+    const dfnPanel = mk.dialog({
+        class: "dfn-panel",
         id: `infopanel-for-${dfnID}`,
+        popover: "hint",
         "data-for": dfnID,
-        "aria-labelled-by":`infopaneltitle-for-${dfnID}`,
+        "aria-labelledby": `infopaneltitle-for-${dfnID}`,
         },
         mk.span({id:`infopaneltitle-for-${dfnID}`, style:"display:none"},
             `Info about the '${dfnText}' ${external?"external":""} reference.`),
@@ -1564,106 +1561,34 @@ function genDfnPanel(dfn, { dfnID, url, dfnText, refSections, external }) {
         event.stopPropagation();
         refocusOnTarget(event);
     });
-    dfnPanel.addEventListener('keydown', (event) => {
-        if(event.keyCode == 27) { // Escape key
-            hideDfnPanel({dfnPanel});
-            event.stopPropagation();
-            event.preventDefault();
+
+    dfnPanel.addEventListener('toggle', event=>{
+        if(event.newState == "closed") {
+            unpinDfnPanel(dfnPanel);
         }
     });
 
     dfnPanel.dfn = dfn;
     dfn.dfnPanel = dfnPanel;
+    dfn.after(dfnPanel);
+    const button = mk.button(
+        {
+            class:"dfn-panelbutton",
+            "popovertarget":dfnPanel.id
+        },
+        ...dfn.childNodes
+    );
+    dfn.append(button);
     return dfnPanel;
-}
-
-
-
-function hideAllDfnPanels() {
-    // Delete the currently-active dfn panel.
-    queryAll(".dfn-panel").forEach(dfnPanel=>hideDfnPanel({dfnPanel}));
-}
-
-function showDfnPanel(dfn) {
-    hideAllDfnPanels(); // Only display one at a time.
-
-    dfn.setAttribute("aria-expanded", "true");
-
-    const dfnPanel = genDfnPanel(dfn, dfn.panelData);
-
-    // Give the dfn a unique tabindex, and then
-    // give all the tabbable panel bits successive indexes.
-    let tabIndex = 100;
-    dfn.tabIndex = tabIndex++;
-    const tabbable = dfnPanel.querySelectorAll(":is(a, button)");
-    for (const el of tabbable) {
-        el.tabIndex = tabIndex++;
-    }
-
-    append(document.body, dfnPanel);
-    positionDfnPanel(dfnPanel);
-}
-
-function positionDfnPanel(dfnPanel) {
-    const dfn = dfnPanel.dfn;
-    const dfnPos = getBounds(dfn);
-    dfnPanel.style.top = dfnPos.bottom + "px";
-    dfnPanel.style.left = dfnPos.left + "px";
-
-    const panelPos = dfnPanel.getBoundingClientRect();
-    const panelMargin = 8;
-    const maxRight = document.body.parentNode.clientWidth - panelMargin;
-    if (panelPos.right > maxRight) {
-        const overflowAmount = panelPos.right - maxRight;
-        const newLeft = Math.max(panelMargin, dfnPos.left - overflowAmount);
-        dfnPanel.style.left = newLeft + "px";
-    }
 }
 
 function pinDfnPanel(dfnPanel) {
     // Switch it to "activated" state, which pins it.
     dfnPanel.classList.add("activated");
-    dfnPanel.style.position = "fixed";
-    dfnPanel.style.left = null;
-    dfnPanel.style.top = null;
 }
 
-function hideDfnPanel({dfn, dfnPanel}) {
-    if(!dfnPanel) dfnPanel = dfn.dfnPanel;
-    if(!dfn) dfn = dfnPanel.dfn;
-    dfn.dfnPanel = undefined;
-    dfnPanel.dfn = undefined;
-    dfn.setAttribute("aria-expanded", "false");
-    dfn.tabIndex = undefined;
-    dfnPanel.remove()
-}
-
-function toggleDfnPanel(dfn) {
-    if(dfn.dfnPanel) {
-        hideDfnPanel(dfn);
-    } else {
-        showDfnPanel(dfn);
-    }
-}
-
-function insertDfnPopupAction(dfn) {
-    dfn.setAttribute('role', 'button');
-    dfn.setAttribute('aria-expanded', 'false')
-    dfn.tabIndex = 0;
-    dfn.classList.add('has-dfn-panel');
-    dfn.addEventListener('click', (event) => {
-        toggleDfnPanel(dfn);
-        event.stopPropagation();
-    });
-    dfn.addEventListener('keypress', (event) => {
-        const kc = event.keyCode;
-        // 32->Space, 13->Enter
-        if(kc == 32 || kc == 13) {
-            toggleDfnPanel(dfn);
-            event.stopPropagation();
-            event.preventDefault();
-        }
-    });
+function unpinDfnPanel(dfnPanel) {
+    dfnPanel.classList.remove("activated");
 }
 
 function refocusOnTarget(event) {
@@ -1673,21 +1598,6 @@ function refocusOnTarget(event) {
         // This is needed after browser scrolls to the destination.
         target.focus();
     });
-}
-
-// TODO: shared util
-// Returns the root-level absolute position {left and top} of element.
-function getBounds(el, relativeTo=document.body) {
-    const relativeRect = relativeTo.getBoundingClientRect();
-    const elRect = el.getBoundingClientRect();
-    const top = elRect.top - relativeRect.top;
-    const left = elRect.left - relativeRect.left;
-    return {
-        top,
-        left,
-        bottom: top + elRect.height,
-        right: left + elRect.width,
-    }
 }
 
 function scrollToTargetAndHighlight(event) {
@@ -1882,62 +1792,635 @@ function genLinkingSyntaxes(dfn) {
 }
 }
 </script>
+<script>/* Boilerplate: script-microlighter */
+"use strict";
+{
+let highlightGrammars = {
+"javascript": {"patterns":[{"include":"#comments"},{"include":"#strings"},{"include":"#template"},{"include":"#regexp"},{"include":"#jsx-closing-tag"},{"include":"#jsx-tag"},{"include":"#class-declaration"},{"include":"#function-declaration"},{"include":"#variable-declaration"},{"include":"#keywords"},{"include":"#numbers"},{"include":"#constants"},{"include":"#decorators"},{"include":"#private-fields"},{"include":"#properties"},{"include":"#functions"},{"include":"#built-ins"},{"include":"#operators"}],"repository":{"balanced-braces":{"begin":"\\{","end":"\\}","patterns":[{"include":"#balanced-braces"},{"include":"$self"}]},"built-ins":{"match":"\\b(?:Array|BigInt|Boolean|console|customElements|Date|document|Error|JSON|Map|Math|Number|Object|Promise|Reflect|RegExp|Set|String|Symbol|WeakMap|WeakSet|window)\\b","name":"support.class"},"class-declaration":{"captures":{"1":{"name":"storage.type.class"},"2":{"name":"entity.name.type.class"}},"match":"\\b(class)\\s+([A-Za-z_$][\\w$]*)"},"comments":{"patterns":[{"match":"//.*$","name":"comment.line"},{"begin":"/\\*","end":"\\*/","name":"comment.block"}]},"constants":{"patterns":[{"match":"\\b(?:false|true)\\b","name":"constant.language.boolean"},{"match":"\\b(?:Infinity|NaN|null|undefined)\\b","name":"constant.language"}]},"decorators":{"match":"@[A-Za-z_$][\\w$]*","name":"entity.name.decorator"},"function-declaration":{"captures":{"1":{"name":"storage.modifier.async"},"2":{"name":"storage.type.function"},"4":{"name":"entity.name.function"}},"match":"\\b(?:(async)\\s+)?(function)\\s*(\\*)?\\s*([A-Za-z_$][\\w$]*)?"},"functions":{"match":"\\b[A-Za-z_$][\\w$]*(?=\\s*\\()","name":"entity.name.function"},"jsx-attributes":{"captures":{"1":{"name":"entity.other.attribute-name"}},"match":"\\b([a-zA-Z_:][\\w:.-]*)(?=\\s*(?:=|/?>))"},"jsx-boolean-attributes":{"captures":{"1":{"name":"entity.other.attribute-name"}},"match":"\\b([a-zA-Z_:][\\w:.-]*)(?=\\s+(?:[a-zA-Z_:][\\w:.-]*\\s*=|/?>))"},"jsx-closing-tag":{"captures":{"1":{"name":"entity.name.tag"}},"match":"</([A-Za-z][\\w.-]*)\\s*>"},"jsx-expression":{"begin":"\\{","end":"\\}","patterns":[{"include":"#balanced-braces"},{"include":"$self"}]},"jsx-tag":{"begin":"<([A-Za-z][\\w.-]*)","beginCaptures":{"1":{"name":"entity.name.tag"}},"end":"/?>","patterns":[{"include":"#jsx-expression"},{"include":"#strings"},{"include":"#jsx-boolean-attributes"},{"include":"#jsx-attributes"}]},"keywords":{"match":"\\b(?:as|assert|async|await|break|case|catch|class|const|continue|debugger|default|delete|do|else|export|extends|finally|for|from|function|get|if|implements|import|in|instanceof|interface|let|new|of|package|private|protected|public|return|set|static|super|switch|this|throw|try|typeof|var|void|while|with|yield)\\b","name":"keyword.control"},"numbers":{"match":"(?<![\\w$])(?:0[xX][0-9a-fA-F](?:_?[0-9a-fA-F])*n?|0[bB][01](?:_?[01])*n?|0[oO][0-7](?:_?[0-7])*n?|\\d(?:_?\\d)*n|(?:\\d(?:_?\\d)*(?:\\.\\d(?:_?\\d)*)?|\\.\\d(?:_?\\d)*)(?:[eE][+-]?\\d(?:_?\\d)*)?)(?![\\w$])","name":"constant.numeric"},"operators":{"match":"(?:=>|===|!==|==|!=|<=|>=|\\?\\?|\\?\\.|\\+\\+|--|&&|\\|\\||\\*\\*|[+*%&|^!~?:-])","name":"keyword.operator"},"private-fields":{"match":"#[A-Za-z_$][\\w$]*","name":"variable.other.private"},"properties":{"match":"(?<=\\.)[A-Za-z_$][\\w$]*|[A-Za-z_$][\\w$]*(?=\\s*:)","name":"entity.name.property"},"regexp":{"match":"(?<![\\w)$\\]])/(?![/*])(?:\\\\.|\\[(?:\\\\.|[^\\]\\\\])*\\]|[^/\\\\\\r\\n])+/[dgimsuvy]*","name":"string.regexp"},"strings":{"patterns":[{"match":"'(?:\\\\.|[^'\\\\\\r\\n])*'","name":"string.quoted.single"},{"match":"\"(?:\\\\.|[^\"\\\\\\r\\n])*\"","name":"string.quoted.double"}]},"template":{"begin":"`","end":"(?<!\\\\)(?:\\\\\\\\)*`","name":"string.quoted.template","patterns":[{"include":"#template-interpolation"}]},"template-interpolation":{"begin":"\\$\\{","end":"\\}","patterns":[{"include":"#balanced-braces"},{"include":"$self"}]},"variable-declaration":{"captures":{"1":{"name":"storage.type.variable"},"2":{"name":"variable.other.readwrite"}},"match":"\\b(const|let|var)\\s+([A-Za-z_$][\\w$]*)"}},"scopeName":"source.js"},
+"webidl": {"patterns":[{"include":"#comments"},{"include":"#extended-attribute-list"},{"include":"#definitions"},{"include":"#members"},{"include":"#types"},{"include":"#literals"},{"include":"#punctuation"},{"include":"#identifier"}],"repository":{"argument":{"begin":"(?=\\s*(?:optional|\\.\\.\\.|\\(|[?A-Za-z_]))","end":"(?=,|\\))","name":"meta.argument.webidl","patterns":[{"match":"\\boptional\\b","name":"storage.modifier.optional.webidl"},{"match":"\\.\\.\\.","name":"keyword.operator.variadic.webidl"},{"include":"#types"},{"include":"#default-value"},{"match":"\\b[_A-Za-z][_A-Za-z0-9]*\\b","name":"variable.parameter.webidl"}]},"argument-list":{"begin":"\\(","beginCaptures":{"0":{"name":"punctuation.definition.parameters.begin.webidl"}},"end":"\\)","endCaptures":{"0":{"name":"punctuation.definition.parameters.end.webidl"}},"name":"meta.arguments.webidl","patterns":[{"include":"#argument"},{"include":"#comments"},{"match":",","name":"punctuation.separator.comma.webidl"}]},"attribute-member":{"begin":"\\b(?:(readonly)\\s+)?(attribute)\\b","beginCaptures":{"1":{"name":"storage.modifier.readonly.webidl"},"2":{"name":"storage.type.attribute.webidl"}},"end":";","endCaptures":{"0":{"name":"punctuation.terminator.statement.webidl"}},"name":"meta.member.attribute.webidl","patterns":[{"include":"#types"},{"match":"\\b[_A-Za-z][_A-Za-z0-9]*\\b","name":"variable.other.member.attribute.webidl"}]},"buffer-type":{"match":"\\b(ArrayBuffer|DataView|Int8Array|Int16Array|Int32Array|Uint8Array|Uint16Array|Uint32Array|Uint8ClampedArray|BigInt64Array|BigUint64Array|Float16Array|Float32Array|Float64Array)\\b","name":"support.type.buffer.webidl"},"callback-function-definition":{"begin":"\\b(callback)\\s+([_A-Za-z][_A-Za-z0-9]*)\\s*(=)","beginCaptures":{"1":{"name":"storage.modifier.callback.webidl"},"2":{"name":"entity.name.function.callback.webidl"},"3":{"name":"keyword.operator.assignment.webidl"}},"end":";","endCaptures":{"0":{"name":"punctuation.terminator.statement.webidl"}},"name":"meta.definition.callback.function.webidl","patterns":[{"include":"#types"},{"include":"#argument-list"},{"include":"#comments"}]},"callback-interface-definition":{"begin":"\\b(callback)\\s+(interface)\\s+([_A-Za-z][_A-Za-z0-9]*)","beginCaptures":{"1":{"name":"storage.modifier.callback.webidl"},"2":{"name":"storage.type.interface.webidl"},"3":{"name":"entity.name.type.callback-interface.webidl"}},"end":";","endCaptures":{"0":{"name":"punctuation.terminator.statement.webidl"}},"name":"meta.definition.callback.interface.webidl","patterns":[{"include":"#inheritance"},{"include":"#definition-block"},{"include":"#comments"}]},"comments":{"patterns":[{"begin":"/\\*\\*","beginCaptures":{"0":{"name":"punctuation.definition.comment.begin.webidl"}},"end":"\\*/","endCaptures":{"0":{"name":"punctuation.definition.comment.end.webidl"}},"name":"comment.block.documentation.webidl"},{"begin":"/\\*","beginCaptures":{"0":{"name":"punctuation.definition.comment.begin.webidl"}},"end":"\\*/","endCaptures":{"0":{"name":"punctuation.definition.comment.end.webidl"}},"name":"comment.block.webidl"},{"match":"\\*/","name":"invalid.illegal.stray-comment-end.webidl"},{"begin":"//","beginCaptures":{"0":{"name":"punctuation.definition.comment.webidl"}},"end":"$\\n?","name":"comment.line.double-slash.webidl"}]},"const-member":{"begin":"\\b(const)\\b","beginCaptures":{"1":{"name":"storage.modifier.const.webidl"}},"end":";","endCaptures":{"0":{"name":"punctuation.terminator.statement.webidl"}},"name":"meta.member.const.webidl","patterns":[{"include":"#types"},{"include":"#literals"},{"match":"=","name":"keyword.operator.assignment.webidl"},{"match":"\\b[_A-Za-z][_A-Za-z0-9]*\\b","name":"variable.other.constant.webidl"}]},"constructor-member":{"begin":"\\b(constructor)\\s*(\\()","beginCaptures":{"1":{"name":"entity.name.function.constructor.webidl"},"2":{"name":"punctuation.definition.parameters.begin.webidl"}},"end":"\\)\\s*(;)","endCaptures":{"0":{"name":"punctuation.definition.parameters.end.webidl"},"1":{"name":"punctuation.terminator.statement.webidl"}},"name":"meta.member.constructor.webidl","patterns":[{"include":"#argument"},{"include":"#comments"},{"match":",","name":"punctuation.separator.comma.webidl"}]},"default-value":{"patterns":[{"match":"=","name":"keyword.operator.assignment.default.webidl"},{"include":"#literals"},{"match":"\\[\\s*\\]","name":"constant.language.empty-sequence.webidl"},{"match":"\\{\\s*\\}","name":"constant.language.empty-object.webidl"}]},"definition-block":{"begin":"\\{","beginCaptures":{"0":{"name":"punctuation.definition.block.begin.webidl"}},"end":"\\}","endCaptures":{"0":{"name":"punctuation.definition.block.end.webidl"}},"name":"meta.block.definition.webidl","patterns":[{"include":"#comments"},{"include":"#extended-attribute-list"},{"include":"#members"},{"include":"#types"},{"include":"#literals"},{"include":"#punctuation"}]},"definitions":{"patterns":[{"include":"#partial-definition"},{"include":"#callback-interface-definition"},{"include":"#callback-function-definition"},{"include":"#interface-mixin-definition"},{"include":"#interface-definition"},{"include":"#namespace-definition"},{"include":"#dictionary-definition"},{"include":"#enum-definition"},{"include":"#typedef-definition"},{"include":"#includes-statement"}]},"dictionary-block":{"begin":"\\{","beginCaptures":{"0":{"name":"punctuation.definition.block.begin.webidl"}},"end":"\\}","endCaptures":{"0":{"name":"punctuation.definition.block.end.webidl"}},"name":"meta.block.dictionary.webidl","patterns":[{"include":"#comments"},{"include":"#extended-attribute-list"},{"begin":"\\b(required)\\b","beginCaptures":{"1":{"name":"storage.modifier.required.webidl"}},"end":";","endCaptures":{"0":{"name":"punctuation.terminator.statement.webidl"}},"name":"meta.dictionary.member.webidl","patterns":[{"include":"#types"},{"include":"#default-value"},{"match":"\\b[_A-Za-z][_A-Za-z0-9]*\\b","name":"variable.other.member.dictionary.webidl"}]},{"begin":"(?=\\s*(?:\\(|[?A-Za-z_]))","end":";","endCaptures":{"0":{"name":"punctuation.terminator.statement.webidl"}},"name":"meta.dictionary.member.webidl","patterns":[{"include":"#types"},{"include":"#default-value"},{"match":"\\b[_A-Za-z][_A-Za-z0-9]*\\b","name":"variable.other.member.dictionary.webidl"}]}]},"dictionary-definition":{"begin":"\\b(dictionary)\\s+([_A-Za-z][_A-Za-z0-9]*)","beginCaptures":{"1":{"name":"storage.type.dictionary.webidl"},"2":{"name":"entity.name.type.dictionary.webidl"}},"end":";","endCaptures":{"0":{"name":"punctuation.terminator.statement.webidl"}},"name":"meta.definition.dictionary.webidl","patterns":[{"include":"#inheritance"},{"include":"#dictionary-block"},{"include":"#comments"}]},"enum-definition":{"begin":"\\b(enum)\\s+([_A-Za-z][_A-Za-z0-9]*)\\s*(\\{)","beginCaptures":{"1":{"name":"storage.type.enum.webidl"},"2":{"name":"entity.name.type.enum.webidl"},"3":{"name":"punctuation.definition.block.begin.webidl"}},"end":"\\}","endCaptures":{"0":{"name":"punctuation.definition.block.end.webidl"}},"name":"meta.definition.enum.webidl","patterns":[{"include":"#comments"},{"begin":"\"","beginCaptures":{"0":{"name":"punctuation.definition.string.begin.webidl"}},"end":"\"","endCaptures":{"0":{"name":"punctuation.definition.string.end.webidl"}},"name":"string.quoted.double.enum.webidl","patterns":[{"include":"#string-escapes"}]},{"match":",","name":"punctuation.separator.comma.webidl"}]},"extended-attribute":{"patterns":[{"match":"\\b(CrossOriginIsolated|Exposed|Global|LegacyFactoryFunction|LegacyNoInterfaceObject|LegacyOverrideBuiltIns|LegacyWindowAlias|SecureContext|LegacyLenientSetter|LegacyLenientThis|LenientFloat|PutForwards|Replaceable|SameObject|Unforgeable|CEReactions|HTMLConstructor|NewObject|LegacyUnforgeable|LegacyNullToEmptyString|Clamp|EnforceRange|AllowShared|Serializable|Transferable|LegacyTreatNonObjectAsNull|LegacyNamespace|LegacyWindowAlias|LegacyDefaultToJSONOperation|LegacyArrayClass)\\b","name":"support.type.extended-attribute.known.webidl"},{"match":"\\b[_A-Za-z][_A-Za-z0-9]*\\b","name":"entity.other.attribute-name.extended.webidl"},{"begin":"\\(","beginCaptures":{"0":{"name":"punctuation.definition.parameters.begin.webidl"}},"end":"\\)","endCaptures":{"0":{"name":"punctuation.definition.parameters.end.webidl"}},"name":"meta.extended-attribute.arguments.webidl","patterns":[{"include":"#argument"},{"include":"#types"},{"include":"#literals"},{"match":",","name":"punctuation.separator.comma.webidl"},{"match":"\\b[_A-Za-z][_A-Za-z0-9]*\\b","name":"entity.other.attribute-name.extended.webidl"}]}]},"extended-attribute-list":{"begin":"\\[","beginCaptures":{"0":{"name":"punctuation.definition.metadata.begin.webidl"}},"end":"\\]","endCaptures":{"0":{"name":"punctuation.definition.metadata.end.webidl"}},"name":"meta.extended-attribute-list.webidl","patterns":[{"include":"#comments"},{"include":"#extended-attribute"},{"include":"#literals"},{"match":",","name":"punctuation.separator.comma.webidl"},{"match":"=","name":"keyword.operator.assignment.webidl"}]},"generic-type":{"patterns":[{"begin":"\\b(async_sequence|sequence|record|FrozenArray|ObservableArray|Promise)\\s*(<)","beginCaptures":{"1":{"name":"support.type.generic.webidl"},"2":{"name":"punctuation.definition.generic.begin.webidl"}},"end":">","endCaptures":{"0":{"name":"punctuation.definition.generic.end.webidl"}},"name":"meta.type.generic.webidl","patterns":[{"include":"#types"},{"match":",","name":"punctuation.separator.comma.webidl"},{"include":"#comments"}]}]},"identifier":{"match":"\\b[_A-Za-z][_A-Za-z0-9]*\\b","name":"variable.other.identifier.webidl"},"identifier-type":{"match":"\\b[_A-Za-z][_A-Za-z0-9]*\\b","name":"entity.name.type.identifier.webidl"},"includes-statement":{"captures":{"1":{"name":"entity.name.type.interface.webidl"},"2":{"name":"keyword.operator.includes.webidl"},"3":{"name":"entity.name.type.mixin.webidl"},"4":{"name":"punctuation.terminator.statement.webidl"}},"match":"\\b([_A-Za-z][_A-Za-z0-9]*)\\s+(includes)\\s+([_A-Za-z][_A-Za-z0-9]*)\\s*(;)","name":"meta.definition.includes.webidl"},"inheritance":{"captures":{"1":{"name":"punctuation.separator.inheritance.webidl"},"2":{"name":"entity.other.inherited-class.webidl"}},"match":"(:)\\s*([_A-Za-z][_A-Za-z0-9]*)","name":"meta.inheritance.webidl"},"interface-definition":{"begin":"\\b(interface)\\s+([_A-Za-z][_A-Za-z0-9]*)","beginCaptures":{"1":{"name":"storage.type.interface.webidl"},"2":{"name":"entity.name.type.interface.webidl"}},"end":";","endCaptures":{"0":{"name":"punctuation.terminator.statement.webidl"}},"name":"meta.definition.interface.webidl","patterns":[{"include":"#inheritance"},{"include":"#definition-block"},{"include":"#comments"}]},"interface-mixin-definition":{"begin":"\\b(interface)\\s+(mixin)\\s+([_A-Za-z][_A-Za-z0-9]*)","beginCaptures":{"1":{"name":"storage.type.interface.webidl"},"2":{"name":"storage.modifier.mixin.webidl"},"3":{"name":"entity.name.type.mixin.webidl"}},"end":";","endCaptures":{"0":{"name":"punctuation.terminator.statement.webidl"}},"name":"meta.definition.interface.mixin.webidl","patterns":[{"include":"#definition-block"},{"include":"#comments"}]},"iterable-member":{"begin":"\\b(?:(async)\\s+)?(iterable)\\s*(<)","beginCaptures":{"1":{"name":"storage.modifier.async.webidl"},"2":{"name":"storage.type.iterable.webidl"},"3":{"name":"punctuation.definition.generic.begin.webidl"}},"end":">\\s*(;)","endCaptures":{"0":{"name":"punctuation.definition.generic.end.webidl"},"1":{"name":"punctuation.terminator.statement.webidl"}},"name":"meta.member.iterable.webidl","patterns":[{"include":"#types"},{"match":",","name":"punctuation.separator.comma.webidl"}]},"literals":{"patterns":[{"include":"#string"},{"match":"\\b(true|false)\\b","name":"constant.language.boolean.webidl"},{"match":"\\bnull\\b","name":"constant.language.null.webidl"},{"match":"[-+]?\\bInfinity\\b","name":"constant.language.infinity.webidl"},{"match":"[-+]?\\bNaN\\b","name":"constant.language.nan.webidl"},{"match":"[-+]?0[xX][0-9a-fA-F]+","name":"constant.numeric.hex.webidl"},{"match":"[-+]?((?:[0-9]+\\.[0-9]*|\\.[0-9]+)(?:[eE][-+]?[0-9]+)?|[0-9]+[eE][-+]?[0-9]+)","name":"constant.numeric.float.webidl"},{"match":"[-+]?[0-9]+","name":"constant.numeric.integer.webidl"}]},"maplike-member":{"begin":"\\b(?:(readonly)\\s+)?(maplike)\\s*(<)","beginCaptures":{"1":{"name":"storage.modifier.readonly.webidl"},"2":{"name":"storage.type.maplike.webidl"},"3":{"name":"punctuation.definition.generic.begin.webidl"}},"end":">\\s*(;)","endCaptures":{"0":{"name":"punctuation.definition.generic.end.webidl"},"1":{"name":"punctuation.terminator.statement.webidl"}},"name":"meta.member.maplike.webidl","patterns":[{"include":"#types"},{"match":",","name":"punctuation.separator.comma.webidl"}]},"members":{"patterns":[{"include":"#const-member"},{"include":"#attribute-member"},{"include":"#constructor-member"},{"include":"#stringifier-member"},{"include":"#iterable-member"},{"include":"#maplike-member"},{"include":"#setlike-member"},{"include":"#operation-member"}]},"namespace-definition":{"begin":"\\b(namespace)\\s+([_A-Za-z][_A-Za-z0-9]*)","beginCaptures":{"1":{"name":"storage.type.namespace.webidl"},"2":{"name":"entity.name.type.namespace.webidl"}},"end":";","endCaptures":{"0":{"name":"punctuation.terminator.statement.webidl"}},"name":"meta.definition.namespace.webidl","patterns":[{"include":"#definition-block"},{"include":"#comments"}]},"operation-member":{"begin":"(?=\\b(?:getter|setter|deleter|static|legacycaller|stringifier|undefined|boolean|byte|octet|bigint|float|double|short|long|unsigned|unrestricted|object|symbol|any|void|DOMString|ByteString|USVString|sequence|record|FrozenArray|ObservableArray|Promise|ArrayBuffer|DataView|Int8Array|Int16Array|Int32Array|Uint8Array|Uint16Array|Uint32Array|Uint8ClampedArray|BigInt64Array|BigUint64Array|Float16Array|Float32Array|Float64Array|[_A-Za-z])|\\()","end":";","endCaptures":{"0":{"name":"punctuation.terminator.statement.webidl"}},"name":"meta.member.operation.webidl","patterns":[{"include":"#operation-qualifiers"},{"include":"#operation-signature"},{"include":"#types"},{"include":"#comments"}]},"operation-qualifiers":{"patterns":[{"match":"\\b(getter|setter|deleter|static|legacycaller)\\b","name":"storage.modifier.operation.special.webidl"}]},"operation-signature":{"patterns":[{"begin":"\\b([_A-Za-z][_A-Za-z0-9]*)?\\s*(\\()","beginCaptures":{"1":{"name":"entity.name.function.operation.webidl"},"2":{"name":"punctuation.definition.parameters.begin.webidl"}},"end":"\\)","endCaptures":{"0":{"name":"punctuation.definition.parameters.end.webidl"}},"name":"meta.operation.signature.webidl","patterns":[{"include":"#argument"},{"include":"#comments"},{"match":",","name":"punctuation.separator.comma.webidl"}]}]},"partial-definition":{"begin":"\\b(partial)\\s+(?:(interface)\\s+(mixin)\\s+|(interface|dictionary|namespace)\\s+)([_A-Za-z][_A-Za-z0-9]*)","beginCaptures":{"1":{"name":"storage.modifier.partial.webidl"},"2":{"name":"storage.type.interface.webidl"},"3":{"name":"storage.modifier.mixin.webidl"},"4":{"name":"storage.type.definition.webidl"},"5":{"name":"entity.name.type.webidl"}},"end":";","endCaptures":{"0":{"name":"punctuation.terminator.statement.webidl"}},"name":"meta.definition.partial.webidl","patterns":[{"include":"#inheritance"},{"include":"#definition-block"},{"include":"#comments"}]},"primitive-type":{"patterns":[{"match":"\\bunsigned\\b","name":"storage.modifier.unsigned.webidl"},{"match":"\\bunrestricted\\b","name":"storage.modifier.unrestricted.webidl"},{"match":"\\b(undefined|boolean|byte|octet|bigint|float|double|short|long|object|symbol|any|void)\\b","name":"support.type.primitive.webidl"}]},"punctuation":{"patterns":[{"match":";","name":"punctuation.terminator.statement.webidl"},{"match":",","name":"punctuation.separator.comma.webidl"},{"match":"=","name":"keyword.operator.assignment.webidl"},{"match":"\\.\\.\\.","name":"keyword.operator.variadic.webidl"},{"match":"<","name":"punctuation.definition.generic.begin.webidl"},{"match":">","name":"punctuation.definition.generic.end.webidl"},{"match":"\\(","name":"punctuation.definition.parameters.begin.webidl"},{"match":"\\)","name":"punctuation.definition.parameters.end.webidl"},{"match":"\\{","name":"punctuation.definition.block.begin.webidl"},{"match":"\\}","name":"punctuation.definition.block.end.webidl"}]},"setlike-member":{"begin":"\\b(?:(readonly)\\s+)?(setlike)\\s*(<)","beginCaptures":{"1":{"name":"storage.modifier.readonly.webidl"},"2":{"name":"storage.type.setlike.webidl"},"3":{"name":"punctuation.definition.generic.begin.webidl"}},"end":">\\s*(;)","endCaptures":{"0":{"name":"punctuation.definition.generic.end.webidl"},"1":{"name":"punctuation.terminator.statement.webidl"}},"name":"meta.member.setlike.webidl","patterns":[{"include":"#types"}]},"special-type":{"match":"\\b(BufferSource|AllowSharedBufferSource|ArrayBufferView)\\b","name":"support.type.special.webidl"},"string":{"begin":"\"","beginCaptures":{"0":{"name":"punctuation.definition.string.begin.webidl"}},"end":"\"","endCaptures":{"0":{"name":"punctuation.definition.string.end.webidl"}},"name":"string.quoted.double.webidl","patterns":[{"include":"#string-escapes"}]},"string-escapes":{"patterns":[{"match":"\\\\(?:[\"'\\\\bfnrtv]|0|x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8})","name":"constant.character.escape.webidl"},{"match":"\\\\.","name":"invalid.illegal.unknown-escape.webidl"}]},"string-type":{"match":"\\b(DOMString|ByteString|USVString)\\b","name":"support.type.string.webidl"},"stringifier-member":{"begin":"\\b(stringifier)\\b","beginCaptures":{"1":{"name":"storage.modifier.stringifier.webidl"}},"end":";","endCaptures":{"0":{"name":"punctuation.terminator.statement.webidl"}},"name":"meta.member.stringifier.webidl","patterns":[{"include":"#attribute-member"},{"include":"#operation-signature"},{"include":"#types"}]},"typedef-definition":{"begin":"\\b(typedef)\\b","beginCaptures":{"1":{"name":"storage.type.typedef.webidl"}},"end":";","endCaptures":{"0":{"name":"punctuation.terminator.statement.webidl"}},"name":"meta.definition.typedef.webidl","patterns":[{"include":"#types"},{"match":"\\b[_A-Za-z][_A-Za-z0-9]*\\b","name":"entity.name.type.typedef.webidl"},{"include":"#comments"}]},"types":{"patterns":[{"include":"#union-type"},{"include":"#generic-type"},{"include":"#primitive-type"},{"include":"#string-type"},{"include":"#buffer-type"},{"include":"#special-type"},{"include":"#identifier-type"},{"match":"\\?","name":"keyword.operator.nullable.webidl"}]},"union-type":{"begin":"\\(","beginCaptures":{"0":{"name":"punctuation.definition.union.begin.webidl"}},"end":"\\)","endCaptures":{"0":{"name":"punctuation.definition.union.end.webidl"}},"name":"meta.type.union.webidl","patterns":[{"include":"#types"},{"match":"\\bor\\b","name":"keyword.operator.union.or.webidl"},{"include":"#comments"}]}},"scopeName":"source.webidl"},
+};
+
+/*
+Microlighter
+MIT License
+Copyright (c) 2026 Dave Rupert
+https://github.com/davatron5000/microlighter
+*/
+
+const languageAliases = {
+  "1c": "bsl",
+  "1c-query": "sdbl",
+  actionscript: "actionscript-3",
+  adoc: "asciidoc",
+  ahk1: "ahk",
+  as3: "actionscript-3",
+  asm: "assembly",
+  batch: "bat",
+  be: "berry",
+  bison: "yacc",
+  bs: "bikeshed",
+  "c#": "csharp",
+  "c++": "cpp",
+  cdc: "cadence",
+  chpl: "chapel",
+  clj: "clojure",
+  "closure-templates": "soy",
+  cmd: "bat",
+  coffeescript: "coffee",
+  console: "shellsession",
+  cql: "cypher",
+  diff: "git-diff",
+  docker: "dockerfile",
+  elisp: "emacs-lisp",
+  erl: "erlang",
+  f: "fortran-fixed-form",
+  "f#": "fsharp",
+  f03: "fortran-free-form",
+  f08: "fortran-free-form",
+  f18: "fortran-free-form",
+  f77: "fortran-fixed-form",
+  f90: "fortran-free-form",
+  f95: "fortran-free-form",
+  flex: "lex",
+  for: "fortran-fixed-form",
+  fs: "fsharp",
+  fsl: "jssm",
+  ftl: "fluent",
+  gd: "gdscript",
+  gjs: "glimmer-js",
+  golang: "go",
+  gql: "graphql",
+  grm: "gold",
+  gts: "glimmer-ts",
+  hbs: "handlebars",
+  hs: "haskell",
+  idl: "webidl",
+  jade: "pug",
+  jl: "julia",
+  js: "javascript",
+  jsx: "javascript",
+  justfile: "just",
+  lean4: "lean",
+  lisp: "common-lisp",
+  makefile: "make",
+  markup: "html",
+  mbt: "moonbit",
+  mbti: "moonbit",
+  md: "markdown",
+  mediawiki: "wikitext",
+  mmd: "mermaid",
+  nar: "narrat",
+  nf: "nextflow",
+  nu: "nushell",
+  peggy: "pegjs",
+  perl6: "raku",
+  pot: "po",
+  protobuf: "proto",
+  py: "python",
+  ql: "codeql",
+  rb: "ruby",
+  regex: "regexp",
+  "ruby-signature": "rbs",
+  sass: "scss",
+  scad: "openscad",
+  sh: "bash",
+  shader: "shaderlab",
+  shell: "bash",
+  shellscript: "bash",
+  spl: "splunk",
+  styl: "stylus",
+  surql: "surrealql",
+  svg: "html",
+  talon: "talonscript",
+  tres: "gdresource",
+  ts: "typescript",
+  tscn: "gdresource",
+  tsp: "typespec",
+  typ: "typst",
+  vim: "viml",
+  vimscript: "viml",
+  vy: "vyper",
+  wiki: "wikitext",
+  wl: "wolfram",
+  yml: "yaml",
+  zsh: "bash",
+  "文言": "wenyan"
+};
+
+const normalizeLanguage = (language, aliases = {}) =>
+  aliases[language] || languageAliases[language] || language;
+
+const getExternalLanguages = value => {
+  const languages = new Set();
+  const visit = item => {
+    if (Array.isArray(item)) {
+      item.forEach(visit);
+    } else if (item && typeof item === "object") {
+      if (typeof item.include === "string" && !/^[#$]/.test(item.include)) {
+        const scope = item.include.split("#")[0];
+        const match = scope.match(/^(?:source|text)\.([a-z0-9_-]+)/);
+        if (match) languages.add(match[1]);
+      }
+      Object.values(item).forEach(visit);
+    }
+  };
+  visit(value);
+  return languages;
+};
+
+const inlinedGrammars = typeof highlightGrammars !== "undefined" ? highlightGrammars : {};
+
+const getGrammar = language => Promise.resolve(inlinedGrammars[language] || null);
+
+const createGrammarLoader = (importLanguage = getGrammar) => {
+  const loadingLanguages = new Map();
+  const grammars = {
+    languages: {},
+    scopes: new Map()
+  };
+
+  for (const [lang, grammar] of Object.entries(inlinedGrammars)) {
+    if (grammar && grammar.scopeName) {
+      grammars.languages[lang] = grammar;
+      grammars.scopes.set(grammar.scopeName, grammar);
+    }
+  }
+
+  const loadGrammar = language => {
+    if (!loadingLanguages.has(language)) {
+      const grammarModule = importLanguage(language).then(grammar => {
+        if (grammar) {
+          grammars.languages[language] = grammar;
+          grammars.scopes.set(grammar.scopeName, grammar);
+        }
+        return grammar;
+      });
+      loadingLanguages.set(language, grammarModule);
+    }
+
+    return loadingLanguages.get(language);
+  };
+
+  return async languages => {
+    const visited = new Set();
+    let pending = [...new Set(languages)]
+      .filter(language => /^[a-z0-9_-]+$/.test(language));
+
+    while (pending.length) {
+      pending.forEach(language => visited.add(language));
+      const loaded = (await Promise.all(pending.map(loadGrammar))).filter(Boolean);
+      pending = [...new Set(loaded.flatMap(grammar =>
+        grammar.dependencies || [...getExternalLanguages(grammar)]
+      ))].map(language => normalizeLanguage(language)).filter(language => !visited.has(language));
+    }
+
+    return grammars;
+  };
+};
+
+const getLanguageClass = element => [...element.classList]
+  .find(className => className.startsWith("language-") || className.startsWith("lang-"))
+  ?.replace(/^(?:language|lang)-/, "");
+
+const getLanguage = codeBlock => {
+  const pre = codeBlock.parentElement;
+  const language = codeBlock.dataset.language
+    || getLanguageClass(codeBlock)
+    || pre?.dataset.language
+    || (pre ? getLanguageClass(pre) : "")
+    || "";
+
+  return language.toLowerCase();
+};
+
+const loadGrammars = createGrammarLoader();
+const highlights = new Map();
+const noMatch = { indices: [[Infinity, Infinity]] };
+
+const themeCategories = new Set([
+  "anchor", "animation", "at-rule", "attribute-name", "attribute-value",
+  "boolean", "character-entity", "comment", "constant", "decorator",
+  "deleted", "doctype", "entity", "function", "important", "inserted",
+  "interpolation", "key", "keyword", "link", "numeric", "operator",
+  "property", "punctuation", "quote", "raw", "regexp", "section",
+  "selector", "storage", "string", "support", "symbol", "tag", "type",
+  "variable"
+]);
+
+const entityNameAliases = {
+  class: "type", struct: "type", interface: "type", enum: "type",
+  trait: "type", module: "type", namespace: "type", record: "type",
+  alias: "type", method: "function", macro: "function",
+  constructor: "function", command: "function", label: "constant",
+  "goto-label": "constant", filename: "string", field: "property",
+  member: "property"
+};
+
+const getScopeCategory = scope => {
+  const parts = scope.split(".");
+  const [first, second, third] = parts;
+
+  if (first === "markup") {
+    if (["quote", "inserted", "deleted", "raw"].includes(second)) return second;
+    if (second === "heading") return "section";
+    if (second === "code" || second === "inline") return "raw";
+    if (second === "underline" || second === "link") return "link";
+    if (second === "bold" || second === "italic") return "keyword";
+    if (second === "list") return "punctuation";
+  }
+  if (first === "entity" && second === "name") {
+    if (themeCategories.has(third)) return third;
+    return entityNameAliases[third] || "type";
+  }
+  if (first === "entity" && second === "other") {
+    if (third === "attribute-name") return "attribute-name";
+    if (third === "inherited-class") return "type";
+  }
+  if (scope.startsWith("constant.character.entity")) return "character-entity";
+  if (parts.includes("numeric")) return "numeric";
+  if (first === "support") {
+    if (second === "function") return "function";
+    if (second === "constant") return "constant";
+    if (second === "variable") return "variable";
+    if (scope.startsWith("support.type.property-name")) return "property";
+    return "support";
+  }
+  if (parts.includes("attribute-value")) return "attribute-value";
+  if (scope.startsWith("string.other.link")) return "link";
+  if (parts.includes("preprocessor")) return "keyword";
+
+  for (const part of [
+    "doctype", "at-rule", "important", "regexp", "boolean",
+    "symbol", "operator", "attribute-name"
+  ]) {
+    if (parts.includes(part)) return part;
+  }
+
+  if ([
+    "comment", "string", "constant", "storage", "keyword",
+    "variable", "punctuation", "entity", "support"
+  ].includes(first)) return first;
+};
+
+const getCategory = scope => {
+  if (!scope) return;
+  if (!scope.includes(" ")) return getScopeCategory(scope);
+  const tokens = scope.split(/\s+/);
+  for (let i = tokens.length - 1; i >= 0; i--) {
+    const cat = getScopeCategory(tokens[i]);
+    if (cat) return cat;
+  }
+};
+
+const findNode = (textNodes, offset, isEnd) => {
+  let low = 0;
+  let high = textNodes.length - 1;
+  while (low <= high) {
+    const mid = (low + high) >> 1;
+    const item = textNodes[mid];
+    if (isEnd ? (offset > item.start && offset <= item.end) : (offset >= item.start && offset < item.end)) {
+      return [item.node, offset - item.start];
+    }
+    if (offset <= item.start) {
+      high = mid - 1;
+    } else {
+      low = mid + 1;
+    }
+  }
+  const fallback = isEnd ? textNodes.at(-1) : textNodes[0];
+  return [fallback.node, isEnd ? fallback.node.data.length : 0];
+};
+
+const addRange = (textNodes, start, end, scope) => {
+  const category = getCategory(scope);
+  if (!category || start === end) return;
+
+  const [startNode, startOffset] = findNode(textNodes, start, false);
+  const [endNode, endOffset] = findNode(textNodes, end, true);
+
+  const range = new Range();
+  range.setStart(startNode, startOffset);
+  range.setEnd(endNode, endOffset);
+
+  if (!highlights.has(category)) highlights.set(category, new Highlight());
+  highlights.get(category).add(range);
+};
+
+const escapeRegex = value => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const expandEnd = (pattern, beginMatch) => pattern.replace(/\\(\d+)/g, (reference, index) => {
+  return beginMatch[index] === undefined ? reference : escapeRegex(beginMatch[index]);
+});
+
+const getRules = rule => {
+  if (!rule) return [];
+  if (Array.isArray(rule)) return rule;
+
+  if (rule.match || rule.begin || rule.include) return [rule];
+  return rule.patterns || [];
+};
+
+const compileRegex = (pattern, flags) => {
+  try {
+    return new RegExp(pattern, flags);
+  } catch {
+    return null;
+  }
+};
+
+const highlightAll = async ({
+  root = document,
+  selector = "[data-language], pre.highlight, code.highlight, pre > code",
+  languageAliases
+} = {}) => {
+  const elements = [...root.querySelectorAll(selector)];
+  const codeBlocks = elements.filter(el => {
+    if (el.tagName === "PRE" && el.querySelector(":scope > code")) return false;
+    const language = normalizeLanguage(getLanguage(el), languageAliases);
+    return language && language !== "none";
+  });
+  const languages = codeBlocks.map(codeBlock =>
+    normalizeLanguage(getLanguage(codeBlock), languageAliases)
+  );
+  const grammars = await loadGrammars(languages);
+  const regexes = new Map();
+  let matches = new Map();
+
+  highlights.forEach((ranges, category) => {
+    if (CSS.highlights.get(category) === ranges) CSS.highlights.delete(category);
+    ranges.clear();
+  });
+
+  const exec = (pattern, text, start, end, anchor = 0) => {
+    if (/(?:^|[^\\])(?:\\\\)*\\G/.test(pattern)) {
+      let entry = regexes.get(pattern);
+      if (!entry) {
+        const atPat = pattern
+          .replace(/((?:^|[^\\])(?:\\\\)*)\(\?(?:<!|!)\\G\)/g, "$1(?!)")
+          .replace(/((?:^|[^\\])(?:\\\\)*)\\G/g, "$1");
+        const afterPat = pattern.replace(/((?:^|[^\\])(?:\\\\)*)\\G/g, "$1(?!)");
+        entry = {
+          at: compileRegex(atPat, "dym"),
+          after: compileRegex(afterPat, "dgm")
+        };
+        regexes.set(pattern, entry);
+      }
+      if (start === anchor && entry.at) {
+        entry.at.lastIndex = anchor;
+        const m = entry.at.exec(text);
+        if (m && m.indices[0][0] < end && m.indices[0][1] <= end) return m;
+      }
+      if (entry.after) {
+        const searchStart = start <= anchor ? anchor + 1 : start;
+        if (searchStart < end) {
+          entry.after.lastIndex = searchStart;
+          const m = entry.after.exec(text);
+          if (m && m.indices[0][0] < end && m.indices[0][1] <= end) return m;
+        }
+      }
+      return null;
+    }
+
+    let match = matches.get(pattern);
+
+    if (!match || match.indices[0][0] < start) {
+      if (!regexes.has(pattern)) regexes.set(pattern, compileRegex(pattern, "dgm"));
+      const regex = regexes.get(pattern);
+      if (!regex) {
+        matches.set(pattern, noMatch);
+        return null;
+      }
+      regex.lastIndex = start;
+      match = regex.exec(text) || noMatch;
+      matches.set(pattern, match);
+    }
+
+    return match.indices[0][0] < end && match.indices[0][1] <= end
+      ? match
+      : null;
+  };
+
+  const resolveInclude = (include, grammar, baseGrammar) => {
+    if (include === "$self") return { grammar, rules: grammar.patterns };
+    if (include === "$base") return { grammar: baseGrammar, rules: baseGrammar.patterns };
+
+    if (include[0] === "#") {
+      return { grammar, rules: getRules(grammar.repository?.[include.slice(1)]) };
+    }
+
+    const [scopeName, repositoryName] = include.split("#");
+    const includedGrammar = grammars.scopes.get(scopeName);
+    if (!includedGrammar) return null;
+
+    return {
+      grammar: includedGrammar,
+      rules: repositoryName
+        ? getRules(includedGrammar.repository?.[repositoryName])
+        : includedGrammar.patterns
+    };
+  };
+
+  const expandRules = (rules, grammar, baseGrammar, activeIncludes = new Set()) => {
+    const expanded = [];
+
+    rules.forEach(rule => {
+      if (rule.include) {
+        const includeKey = `${grammar.scopeName}:${rule.include}`;
+        if (activeIncludes.has(includeKey)) return;
+
+        const included = resolveInclude(rule.include, grammar, baseGrammar);
+        if (!included) return;
+
+        const nestedIncludes = new Set(activeIncludes);
+        nestedIncludes.add(includeKey);
+        expanded.push(...expandRules(included.rules, included.grammar, baseGrammar, nestedIncludes));
+        return;
+      }
+
+      if (rule.match || (rule.begin && rule.end)) {
+        expanded.push({ grammar, rule });
+      } else if (rule.patterns) {
+        expanded.push(...expandRules(rule.patterns, grammar, baseGrammar, activeIncludes));
+      }
+    });
+
+    return expanded;
+  };
+
+  const nextRule = (text, contexts, start, end, anchor) => {
+    let winner = null;
+
+    contexts.forEach(context => {
+      const pattern = context.rule.match || context.rule.begin;
+      const match = exec(pattern, text, start, end, anchor);
+      if (!match) return;
+
+      if (!winner || match.indices[0][0] < winner.match.indices[0][0]) {
+        winner = { ...context, match };
+      }
+    });
+
+    return winner;
+  };
+
+  const addCaptures = (text, textNodes, match, captures, grammar, baseGrammar, depth) => {
+    if (!captures) return;
+    Object.entries(captures).forEach(([index, capture]) => {
+      const offsets = match.indices[+index];
+      if (!offsets) return;
+      if (capture.name) addRange(textNodes, ...offsets, capture.name);
+      if (capture.patterns && offsets[0] < offsets[1]) {
+        scanRegion(text, textNodes, capture.patterns, offsets[0], offsets[1], grammar, baseGrammar, null, depth + 1);
+      }
+    });
+  };
+
+  const scanRegion = (text, textNodes, rules, start, end, grammar, baseGrammar = grammar, closing = null, depth = 0) => {
+    if (depth > 64) return { contentEnd: end, end, match: null };
+    const contexts = expandRules(rules, grammar, baseGrammar);
+    let cursor = start;
+
+    while (cursor < end) {
+      const candidate = nextRule(text, contexts, cursor, end, start);
+      const endMatch = closing ? exec(closing.pattern, text, cursor, end, start) : null;
+      const candidateStart = candidate?.match.indices[0][0] ?? Infinity;
+      const endStart = endMatch?.indices[0][0] ?? Infinity;
+
+      if (endMatch && (endStart < candidateStart || (endStart === candidateStart && !closing?.applyEndPatternLast))) {
+        return { contentEnd: endStart, end: endMatch.indices[0][1], match: endMatch };
+      }
+
+      if (!candidate) return { contentEnd: end, end, match: null };
+
+      const { rule, match, grammar: ruleGrammar } = candidate;
+      if (rule.match) {
+        if (rule.name) addRange(textNodes, ...match.indices[0], rule.name);
+        addCaptures(text, textNodes, match, rule.captures, ruleGrammar, baseGrammar, depth);
+        cursor = match.indices[0][1] > cursor ? match.indices[0][1] : cursor + 1;
+        continue;
+      }
+
+      const nested = scanRegion(
+        text,
+        textNodes,
+        rule.patterns || [],
+        match.indices[0][1],
+        end,
+        ruleGrammar,
+        baseGrammar,
+        { pattern: expandEnd(rule.end, match), applyEndPatternLast: rule.applyEndPatternLast },
+        depth + 1
+      );
+
+      if (rule.name) addRange(textNodes, match.indices[0][0], nested.end, rule.name);
+      if (rule.contentName) addRange(textNodes, match.indices[0][1], nested.contentEnd, rule.contentName);
+      addCaptures(text, textNodes, match, rule.beginCaptures || rule.captures, ruleGrammar, baseGrammar, depth);
+      if (nested.match) addCaptures(text, textNodes, nested.match, rule.endCaptures || rule.captures, ruleGrammar, baseGrammar, depth);
+
+      cursor = nested.end > cursor ? nested.end : cursor + 1;
+    }
+
+    return { contentEnd: end, end, match: null };
+  };
+
+  codeBlocks.forEach((codeBlock, index) => {
+    const language = languages[index];
+    if (!language || language === "none") return;
+    const grammar = grammars.languages[language];
+    if (!grammar) return;
+
+    codeBlock.normalize();
+
+    const walker = document.createTreeWalker(codeBlock, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    let text = "";
+    let n;
+    while ((n = walker.nextNode())) {
+      if (n.data.length === 0) continue;
+      textNodes.push({
+        node: n,
+        start: text.length,
+        end: text.length + n.data.length,
+      });
+      text += n.data;
+    }
+
+    if (!textNodes.length) return;
+
+    matches = new Map();
+
+    scanRegion(text, textNodes, grammar.patterns, 0, text.length, grammar);
+  });
+
+  highlights.forEach((ranges, category) => {
+    if (ranges.size) CSS.highlights.set(category, ranges);
+  });
+
+  return codeBlocks;
+};
+
+document.addEventListener("syntax-highlight", () => highlightAll());
+highlightAll();
+}
+</script>
 <script>/* Boilerplate: script-ref-hints */
 "use strict";
 {
 let refsData = {
-"#associated-video-element": {"export":true,"for_":[],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"associated video element","type":"dfn","url":"#associated-video-element"},
-"#callbackdef-videoframerequestcallback": {"export":true,"for_":[],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"VideoFrameRequestCallback","type":"callback","url":"#callbackdef-videoframerequestcallback"},
-"#canceled": {"export":true,"for_":[],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"canceled","type":"dfn","url":"#canceled"},
-"#dictdef-videoframecallbackmetadata": {"export":true,"for_":[],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"VideoFrameCallbackMetadata","type":"dictionary","url":"#dictdef-videoframecallbackmetadata"},
-"#dom-htmlvideoelement-cancelvideoframecallback": {"export":true,"for_":["HTMLVideoElement"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"cancelVideoFrameCallback(handle)","type":"method","url":"#dom-htmlvideoelement-cancelvideoframecallback"},
-"#dom-htmlvideoelement-requestvideoframecallback": {"export":true,"for_":["HTMLVideoElement"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"requestVideoFrameCallback(callback)","type":"method","url":"#dom-htmlvideoelement-requestvideoframecallback"},
-"#dom-videoframecallbackmetadata-capturetime": {"export":true,"for_":["VideoFrameCallbackMetadata"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"captureTime","type":"dict-member","url":"#dom-videoframecallbackmetadata-capturetime"},
-"#dom-videoframecallbackmetadata-expecteddisplaytime": {"export":true,"for_":["VideoFrameCallbackMetadata"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"expectedDisplayTime","type":"dict-member","url":"#dom-videoframecallbackmetadata-expecteddisplaytime"},
-"#dom-videoframecallbackmetadata-height": {"export":true,"for_":["VideoFrameCallbackMetadata"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"height","type":"dict-member","url":"#dom-videoframecallbackmetadata-height"},
-"#dom-videoframecallbackmetadata-mediatime": {"export":true,"for_":["VideoFrameCallbackMetadata"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"mediaTime","type":"dict-member","url":"#dom-videoframecallbackmetadata-mediatime"},
-"#dom-videoframecallbackmetadata-presentationtime": {"export":true,"for_":["VideoFrameCallbackMetadata"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"presentationTime","type":"dict-member","url":"#dom-videoframecallbackmetadata-presentationtime"},
-"#dom-videoframecallbackmetadata-presentedframes": {"export":true,"for_":["VideoFrameCallbackMetadata"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"presentedFrames","type":"dict-member","url":"#dom-videoframecallbackmetadata-presentedframes"},
-"#dom-videoframecallbackmetadata-processingduration": {"export":true,"for_":["VideoFrameCallbackMetadata"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"processingDuration","type":"dict-member","url":"#dom-videoframecallbackmetadata-processingduration"},
-"#dom-videoframecallbackmetadata-receivetime": {"export":true,"for_":["VideoFrameCallbackMetadata"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"receiveTime","type":"dict-member","url":"#dom-videoframecallbackmetadata-receivetime"},
-"#dom-videoframecallbackmetadata-rtptimestamp": {"export":true,"for_":["VideoFrameCallbackMetadata"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"rtpTimestamp","type":"dict-member","url":"#dom-videoframecallbackmetadata-rtptimestamp"},
-"#dom-videoframecallbackmetadata-width": {"export":true,"for_":["VideoFrameCallbackMetadata"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"width","type":"dict-member","url":"#dom-videoframecallbackmetadata-width"},
-"#last-presented-frame-identifier": {"export":true,"for_":[],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"last presented frame identifier","type":"dfn","url":"#last-presented-frame-identifier"},
-"#list-of-video-frame-request-callbacks": {"export":true,"for_":[],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"list of video frame request callbacks","type":"dfn","url":"#list-of-video-frame-request-callbacks"},
-"#media-pixels": {"export":true,"for_":[],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"media pixels","type":"dfn","url":"#media-pixels"},
-"#run-the-video-frame-request-callbacks": {"export":true,"for_":[],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"run the video frame request callbacks","type":"dfn","url":"#run-the-video-frame-request-callbacks"},
-"#video-frame-request-callback-identifier": {"export":true,"for_":[],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"video frame request callback identifier","type":"dfn","url":"#video-frame-request-callback-identifier"},
-"https://dom.spec.whatwg.org/#document": {"export":true,"for_":[],"level":"1","normative":true,"shortname":"dom","spec":"dom","status":"current","text":"Document","type":"interface","url":"https://dom.spec.whatwg.org/#document"},
-"https://dom.spec.whatwg.org/#dom-node-ownerdocument": {"export":true,"for_":["Node"],"level":"1","normative":true,"shortname":"dom","spec":"dom","status":"current","text":"ownerDocument","type":"attribute","url":"https://dom.spec.whatwg.org/#dom-node-ownerdocument"},
-"https://drafts.csswg.org/css-values/#px": {"export":true,"for_":[],"level":"","normative":true,"shortname":"css-values","spec":"css-values","status":"anchor-block","text":"css pixels","type":"dfn","url":"https://drafts.csswg.org/css-values/#px"},
-"https://html.spec.whatwg.org/multipage/canvas.html#dom-context-2d-drawimage": {"export":true,"for_":["CanvasDrawImage"],"level":"1","normative":true,"shortname":"html","spec":"html","status":"current","text":"drawImage()","type":"method","url":"https://html.spec.whatwg.org/multipage/canvas.html#dom-context-2d-drawimage"},
-"https://html.spec.whatwg.org/multipage/document-sequences.html#fully-active": {"export":true,"for_":["Document"],"level":"1","normative":true,"shortname":"html","spec":"html","status":"current","text":"fully active","type":"dfn","url":"https://html.spec.whatwg.org/multipage/document-sequences.html#fully-active"},
-"https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#animationframeprovider": {"export":true,"for_":[],"level":"1","normative":true,"shortname":"html","spec":"html","status":"current","text":"AnimationFrameProvider","type":"interface","url":"https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#animationframeprovider"},
-"https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#canvas": {"export":true,"for_":["CanvasRenderingContext2D"],"level":"","normative":true,"shortname":"html","spec":"html","status":"anchor-block","text":"canvas","type":"attribute","url":"https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#canvas"},
-"https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#run-the-animation-frame-callbacks": {"export":true,"for_":[],"level":"","normative":true,"shortname":"html","spec":"html","status":"anchor-block","text":"run the animation frame callbacks","type":"dfn","url":"https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#run-the-animation-frame-callbacks"},
-"https://html.spec.whatwg.org/multipage/media.html#dom-media-currenttime": {"export":true,"for_":["HTMLMediaElement"],"level":"1","normative":true,"shortname":"html","spec":"html","status":"current","text":"currentTime","type":"attribute","url":"https://html.spec.whatwg.org/multipage/media.html#dom-media-currenttime"},
-"https://html.spec.whatwg.org/multipage/media.html#dom-video-videoheight": {"export":true,"for_":["HTMLVideoElement"],"level":"1","normative":true,"shortname":"html","spec":"html","status":"current","text":"videoHeight","type":"attribute","url":"https://html.spec.whatwg.org/multipage/media.html#dom-video-videoheight"},
-"https://html.spec.whatwg.org/multipage/media.html#dom-video-videowidth": {"export":true,"for_":["HTMLVideoElement"],"level":"1","normative":true,"shortname":"html","spec":"html","status":"current","text":"videoWidth","type":"attribute","url":"https://html.spec.whatwg.org/multipage/media.html#dom-video-videowidth"},
-"https://html.spec.whatwg.org/multipage/media.html#htmlvideoelement": {"export":true,"for_":[],"level":"1","normative":true,"shortname":"html","spec":"html","status":"current","text":"HTMLVideoElement","type":"interface","url":"https://html.spec.whatwg.org/multipage/media.html#htmlvideoelement"},
-"https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering": {"export":true,"for_":[],"level":"1","normative":true,"shortname":"html","spec":"html","status":"current","text":"update the rendering","type":"dfn","url":"https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering"},
-"https://infra.spec.whatwg.org/#list-iterate": {"export":true,"for_":["list","set"],"level":"1","normative":true,"shortname":"infra","spec":"infra","status":"current","text":"for each","type":"dfn","url":"https://infra.spec.whatwg.org/#list-iterate"},
-"https://w3c.github.io/hr-time/#clock-resolution": {"export":true,"for_":["Clock resolution"],"level":"","normative":true,"shortname":"hr-timing","spec":"hr-timing","status":"anchor-block","text":"clock resolution","type":"dfn","url":"https://w3c.github.io/hr-time/#clock-resolution"},
-"https://w3c.github.io/hr-time/#dom-domhighrestimestamp": {"export":true,"for_":[],"level":"3","normative":true,"shortname":"hr-time","spec":"hr-time-3","status":"current","text":"DOMHighResTimeStamp","type":"typedef","url":"https://w3c.github.io/hr-time/#dom-domhighrestimestamp"},
-"https://w3c.github.io/media-capabilities#dictdef-mediacapabilitiesinfo": {"export":true,"for_":[],"level":"","normative":true,"shortname":"media-capabilities","spec":"media-capabilities","status":"anchor-block","text":"MediaCapabilitiesInfo","type":"dictionary","url":"https://w3c.github.io/media-capabilities#dictdef-mediacapabilitiesinfo"},
-"https://webidl.spec.whatwg.org/#idl-double": {"export":true,"for_":[],"level":"1","normative":true,"shortname":"webidl","spec":"webidl","status":"current","text":"double","type":"interface","url":"https://webidl.spec.whatwg.org/#idl-double"},
-"https://webidl.spec.whatwg.org/#idl-undefined": {"export":true,"for_":[],"level":"1","normative":true,"shortname":"webidl","spec":"webidl","status":"current","text":"undefined","type":"interface","url":"https://webidl.spec.whatwg.org/#idl-undefined"},
-"https://webidl.spec.whatwg.org/#idl-unsigned-long": {"export":true,"for_":[],"level":"1","normative":true,"shortname":"webidl","spec":"webidl","status":"current","text":"unsigned long","type":"interface","url":"https://webidl.spec.whatwg.org/#idl-unsigned-long"},
-"https://webidl.spec.whatwg.org/#invoke-a-callback-function": {"export":true,"for_":[],"level":"1","normative":true,"shortname":"webidl","spec":"webidl","status":"current","text":"invoke","type":"dfn","url":"https://webidl.spec.whatwg.org/#invoke-a-callback-function"},
+"#associated-video-element": {"displayText":"associated video element","export":true,"for_":[],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"associated video element","type":"dfn","url":"#associated-video-element"},
+"#callbackdef-videoframerequestcallback": {"displayText":"VideoFrameRequestCallback","export":true,"for_":[],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"VideoFrameRequestCallback","type":"callback","url":"#callbackdef-videoframerequestcallback"},
+"#canceled": {"displayText":"canceled","export":true,"for_":[],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"canceled","type":"dfn","url":"#canceled"},
+"#dictdef-videoframecallbackmetadata": {"displayText":"VideoFrameCallbackMetadata","export":true,"for_":[],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"VideoFrameCallbackMetadata","type":"dictionary","url":"#dictdef-videoframecallbackmetadata"},
+"#dom-htmlvideoelement-cancelvideoframecallback": {"displayText":"cancelVideoFrameCallback(handle)","export":true,"for_":["HTMLVideoElement"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"cancelVideoFrameCallback(handle)","type":"method","url":"#dom-htmlvideoelement-cancelvideoframecallback"},
+"#dom-htmlvideoelement-requestvideoframecallback": {"displayText":"requestVideoFrameCallback(callback)","export":true,"for_":["HTMLVideoElement"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"requestVideoFrameCallback(callback)","type":"method","url":"#dom-htmlvideoelement-requestvideoframecallback"},
+"#dom-videoframecallbackmetadata-capturetime": {"displayText":"captureTime","export":true,"for_":["VideoFrameCallbackMetadata"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"captureTime","type":"dict-member","url":"#dom-videoframecallbackmetadata-capturetime"},
+"#dom-videoframecallbackmetadata-expecteddisplaytime": {"displayText":"expectedDisplayTime","export":true,"for_":["VideoFrameCallbackMetadata"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"expectedDisplayTime","type":"dict-member","url":"#dom-videoframecallbackmetadata-expecteddisplaytime"},
+"#dom-videoframecallbackmetadata-height": {"displayText":"height","export":true,"for_":["VideoFrameCallbackMetadata"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"height","type":"dict-member","url":"#dom-videoframecallbackmetadata-height"},
+"#dom-videoframecallbackmetadata-mediatime": {"displayText":"mediaTime","export":true,"for_":["VideoFrameCallbackMetadata"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"mediaTime","type":"dict-member","url":"#dom-videoframecallbackmetadata-mediatime"},
+"#dom-videoframecallbackmetadata-presentationtime": {"displayText":"presentationTime","export":true,"for_":["VideoFrameCallbackMetadata"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"presentationTime","type":"dict-member","url":"#dom-videoframecallbackmetadata-presentationtime"},
+"#dom-videoframecallbackmetadata-presentedframes": {"displayText":"presentedFrames","export":true,"for_":["VideoFrameCallbackMetadata"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"presentedFrames","type":"dict-member","url":"#dom-videoframecallbackmetadata-presentedframes"},
+"#dom-videoframecallbackmetadata-processingduration": {"displayText":"processingDuration","export":true,"for_":["VideoFrameCallbackMetadata"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"processingDuration","type":"dict-member","url":"#dom-videoframecallbackmetadata-processingduration"},
+"#dom-videoframecallbackmetadata-receivetime": {"displayText":"receiveTime","export":true,"for_":["VideoFrameCallbackMetadata"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"receiveTime","type":"dict-member","url":"#dom-videoframecallbackmetadata-receivetime"},
+"#dom-videoframecallbackmetadata-rtptimestamp": {"displayText":"rtpTimestamp","export":true,"for_":["VideoFrameCallbackMetadata"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"rtpTimestamp","type":"dict-member","url":"#dom-videoframecallbackmetadata-rtptimestamp"},
+"#dom-videoframecallbackmetadata-width": {"displayText":"width","export":true,"for_":["VideoFrameCallbackMetadata"],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"width","type":"dict-member","url":"#dom-videoframecallbackmetadata-width"},
+"#last-presented-frame-identifier": {"displayText":"last presented frame identifier","export":true,"for_":[],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"last presented frame identifier","type":"dfn","url":"#last-presented-frame-identifier"},
+"#list-of-video-frame-request-callbacks": {"displayText":"list of video frame request callbacks","export":true,"for_":[],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"list of video frame request callbacks","type":"dfn","url":"#list-of-video-frame-request-callbacks"},
+"#media-pixels": {"displayText":"media pixels","export":true,"for_":[],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"media pixels","type":"dfn","url":"#media-pixels"},
+"#run-the-video-frame-request-callbacks": {"displayText":"run the video frame request callbacks","export":true,"for_":[],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"run the video frame request callbacks","type":"dfn","url":"#run-the-video-frame-request-callbacks"},
+"#video-frame-request-callback-identifier": {"displayText":"video frame request callback identifier","export":true,"for_":[],"level":"1","normative":true,"shortname":"video-rvfc","spec":"video-rvfc-1","status":"local","text":"video frame request callback identifier","type":"dfn","url":"#video-frame-request-callback-identifier"},
+"https://dom.spec.whatwg.org/#document": {"displayText":"Document","export":true,"for_":[],"level":"1","normative":true,"shortname":"dom","spec":"dom","status":"current","text":"Document","type":"interface","url":"https://dom.spec.whatwg.org/#document"},
+"https://dom.spec.whatwg.org/#dom-node-ownerdocument": {"displayText":"ownerDocument","export":true,"for_":["Node"],"level":"1","normative":true,"shortname":"dom","spec":"dom","status":"current","text":"ownerDocument","type":"attribute","url":"https://dom.spec.whatwg.org/#dom-node-ownerdocument"},
+"https://drafts.csswg.org/css-values/#px": {"displayText":"CSS pixels","export":true,"for_":[],"level":"","normative":true,"shortname":"css-values","spec":"css-values","status":"anchor-block","text":"css pixels","type":"dfn","url":"https://drafts.csswg.org/css-values/#px"},
+"https://html.spec.whatwg.org/multipage/canvas.html#dom-context-2d-drawimage": {"displayText":"drawImage()","export":true,"for_":["CanvasDrawImage"],"level":"1","normative":true,"shortname":"html","spec":"html","status":"current","text":"drawImage()","type":"method","url":"https://html.spec.whatwg.org/multipage/canvas.html#dom-context-2d-drawimage"},
+"https://html.spec.whatwg.org/multipage/document-sequences.html#fully-active": {"displayText":"fully active","export":true,"for_":["Document"],"level":"1","normative":true,"shortname":"html","spec":"html","status":"current","text":"fully active","type":"dfn","url":"https://html.spec.whatwg.org/multipage/document-sequences.html#fully-active"},
+"https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#animationframeprovider": {"displayText":"AnimationFrameProvider","export":true,"for_":[],"level":"1","normative":true,"shortname":"html","spec":"html","status":"current","text":"AnimationFrameProvider","type":"interface","url":"https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#animationframeprovider"},
+"https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#canvas": {"displayText":"canvas","export":true,"for_":["CanvasRenderingContext2D"],"level":"","normative":true,"shortname":"html","spec":"html","status":"anchor-block","text":"canvas","type":"attribute","url":"https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#canvas"},
+"https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#run-the-animation-frame-callbacks": {"displayText":"run the animation frame callbacks","export":true,"for_":[],"level":"","normative":true,"shortname":"html","spec":"html","status":"anchor-block","text":"run the animation frame callbacks","type":"dfn","url":"https://html.spec.whatwg.org/multipage/imagebitmap-and-animations.html#run-the-animation-frame-callbacks"},
+"https://html.spec.whatwg.org/multipage/media.html#dom-media-currenttime": {"displayText":"currentTime","export":true,"for_":["HTMLMediaElement"],"level":"1","normative":true,"shortname":"html","spec":"html","status":"current","text":"currentTime","type":"attribute","url":"https://html.spec.whatwg.org/multipage/media.html#dom-media-currenttime"},
+"https://html.spec.whatwg.org/multipage/media.html#dom-video-videoheight": {"displayText":"videoHeight","export":true,"for_":["HTMLVideoElement"],"level":"1","normative":true,"shortname":"html","spec":"html","status":"current","text":"videoHeight","type":"attribute","url":"https://html.spec.whatwg.org/multipage/media.html#dom-video-videoheight"},
+"https://html.spec.whatwg.org/multipage/media.html#dom-video-videowidth": {"displayText":"videoWidth","export":true,"for_":["HTMLVideoElement"],"level":"1","normative":true,"shortname":"html","spec":"html","status":"current","text":"videoWidth","type":"attribute","url":"https://html.spec.whatwg.org/multipage/media.html#dom-video-videowidth"},
+"https://html.spec.whatwg.org/multipage/media.html#htmlvideoelement": {"displayText":"HTMLVideoElement","export":true,"for_":[],"level":"1","normative":true,"shortname":"html","spec":"html","status":"current","text":"HTMLVideoElement","type":"interface","url":"https://html.spec.whatwg.org/multipage/media.html#htmlvideoelement"},
+"https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering": {"displayText":"update the rendering","export":true,"for_":[],"level":"1","normative":true,"shortname":"html","spec":"html","status":"current","text":"update the rendering","type":"dfn","url":"https://html.spec.whatwg.org/multipage/webappapis.html#update-the-rendering"},
+"https://infra.spec.whatwg.org/#list-iterate": {"displayText":"for each","export":true,"for_":["list","set"],"level":"1","normative":true,"shortname":"infra","spec":"infra","status":"current","text":"for each","type":"dfn","url":"https://infra.spec.whatwg.org/#list-iterate"},
+"https://w3c.github.io/hr-time/#clock-resolution": {"displayText":"clock resolution","export":true,"for_":["Clock resolution"],"level":"","normative":true,"shortname":"hr-timing","spec":"hr-timing","status":"anchor-block","text":"clock resolution","type":"dfn","url":"https://w3c.github.io/hr-time/#clock-resolution"},
+"https://w3c.github.io/hr-time/#typedefdef-domhighrestimestamp": {"displayText":"DOMHighResTimeStamp","export":true,"for_":[],"level":"3","normative":true,"shortname":"hr-time","spec":"hr-time-3","status":"current","text":"DOMHighResTimeStamp","type":"typedef","url":"https://w3c.github.io/hr-time/#typedefdef-domhighrestimestamp"},
+"https://w3c.github.io/media-capabilities#dictdef-mediacapabilitiesinfo": {"displayText":"MediaCapabilitiesInfo","export":true,"for_":[],"level":"","normative":true,"shortname":"media-capabilities","spec":"media-capabilities","status":"anchor-block","text":"MediaCapabilitiesInfo","type":"dictionary","url":"https://w3c.github.io/media-capabilities#dictdef-mediacapabilitiesinfo"},
+"https://webidl.spec.whatwg.org/#idl-double": {"displayText":"double","export":true,"for_":[],"level":"1","normative":true,"shortname":"webidl","spec":"webidl","status":"current","text":"double","type":"interface","url":"https://webidl.spec.whatwg.org/#idl-double"},
+"https://webidl.spec.whatwg.org/#idl-undefined": {"displayText":"undefined","export":true,"for_":[],"level":"1","normative":true,"shortname":"webidl","spec":"webidl","status":"current","text":"undefined","type":"interface","url":"https://webidl.spec.whatwg.org/#idl-undefined"},
+"https://webidl.spec.whatwg.org/#idl-unsigned-long": {"displayText":"unsigned long","export":true,"for_":[],"level":"1","normative":true,"shortname":"webidl","spec":"webidl","status":"current","text":"unsigned long","type":"interface","url":"https://webidl.spec.whatwg.org/#idl-unsigned-long"},
+"https://webidl.spec.whatwg.org/#invoke-a-callback-function": {"displayText":"invoke","export":true,"for_":[],"level":"1","normative":true,"shortname":"webidl","spec":"webidl","status":"current","text":"invoke","type":"dfn","url":"https://webidl.spec.whatwg.org/#invoke-a-callback-function"},
 };
 
 function mkRefHint(link, ref) {
     const linkText = link.textContent;
     let dfnTextElements = '';
-    if (ref.text != linkText) {
+    if (ref.displayText.toLowerCase() != linkText.toLowerCase()) {
+        // Give the original term if it's being displayed in a different way.
+        // But allow casing differences, they're insignificant.
         dfnTextElements =
             mk.li({},
                 mk.b({}, "Term: "),
-                mk.span({}, ref.text)
+                mk.span({}, ref.displayText)
             );
     }
     const forList = ref.for_;
@@ -1967,7 +2450,7 @@ function mkRefHint(link, ref) {
         class: "ref-hint",
         id: `ref-hint-for-${safeUrl}`,
         "data-for": url,
-        "aria-labelled-by": `ref-hint-for-${safeUrl}`,
+        "aria-label": `Reference details for ${ref.displayText}`,
     },
         mk.ul({},
             dfnTextElements,
@@ -2007,7 +2490,12 @@ function hideRefHint(refHint) {
 function showRefHint(link) {
     if(link.classList.contains("dfn-link")) return;
     const url = link.getAttribute("href");
-    const ref = refsData[url];
+    const refHintKey = link.getAttribute("data-refhint-key");
+    let key = url;
+    if(refHintKey) {
+        key = refHintKey + "_" + url;
+    }
+    const ref = refsData[key];
     if(!ref) return;
 
     hideAllRefHints(); // Only display one at this time.
